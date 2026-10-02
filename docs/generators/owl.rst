@@ -206,6 +206,38 @@ You can control enum and permissible value representation directly in your schem
             implements:
               - rdfs:Literal
 
+**Metaclass membership with ``instantiates``** - ``instantiates`` types a schema element
+itself, not the element's data instances. The OWL generator asserts each membership as
+``rdf:type`` on the emitted resource of a schema, class, slot, type, enum or permissible
+value, and declares the instantiated class:
+
+.. code-block:: yaml
+
+    enums:
+      LinkCategory:
+        implements:
+          - owl:NamedIndividual
+        permissible_values:
+          isLicense:
+            meaning: ex:isLicense
+            instantiates:
+              - vocab:LicenseCategory
+
+.. code-block:: turtle
+
+    ex:isLicense a owl:NamedIndividual, ex:LinkCategory, vocab:LicenseCategory .
+    vocab:LicenseCategory a owl:Class .
+
+The membership is not an ``rdfs:subClassOf`` axiom, so instances of an emitted class do not
+inherit it. A resource that is also a class or property is used as an individual here, which
+OWL 2 DL permits (`metamodeling <https://www.w3.org/TR/owl2-syntax/#Metamodeling>`_).
+
+``instantiates`` is ignored with a warning on a permissible value rendered as a literal, on a
+resource in the `OWL 2 reserved vocabulary <https://www.w3.org/TR/owl2-syntax/#IRIs>`_ such as
+``xsd:integer``, and for a value that is neither a CURIE nor an IRI. See also the `LinkML
+instantiation guide
+<https://linkml.io/linkml/howtos/implements-instantiates-guide.html#instantiates-metamodel-extension>`_.
+
 **Using URIs vs. text for permissible values:**
 
 .. code-block:: yaml
