@@ -393,6 +393,8 @@ or one that uses anything else, is skipped and logged as a warning.
 Command Line
 ^^^^^^^^^^^^
 
+``--normalize-prefixes`` is described under :ref:`prefix-normalization`.
+
 .. currentmodule:: linkml.generators.shaclgen
 
 .. click:: linkml.generators.shaclgen:cli
