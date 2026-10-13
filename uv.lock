@@ -25,7 +25,6 @@ exclude-newer-span = "P7D"
 
 [options.exclude-newer-package]
 neverblink-linkml = false
-pytest-xdist = "2026-12-12T00:00:00Z"
 
 [manifest]
 members = [
@@ -2344,6 +2343,7 @@ dependencies = [
     { name = "click" },
     { name = "curies" },
     { name = "deprecated" },
+    { name = "diffable-rdf" },
     { name = "hbreader" },
     { name = "json-flattener" },
     { name = "jsonasobj2" },
@@ -2378,6 +2378,7 @@ requires-dist = [
     { name = "coverage", marker = "extra == 'dev'" },
     { name = "curies", specifier = ">=0.14.6" },
     { name = "deprecated" },
+    { name = "diffable-rdf", specifier = ">=0.4.3" },
     { name = "diffable-rdf", marker = "extra == 'diff-stable'", specifier = ">=0.4.3" },
     { name = "hbreader" },
     { name = "json-flattener", specifier = ">=0.1.9" },
