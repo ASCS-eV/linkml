@@ -4,13 +4,19 @@ import textwrap
 
 import pytest
 from click.testing import CliRunner
+from pyshacl import validate as pyshacl_validate
 from rdflib import OWL, RDF, XSD, Graph, Literal, URIRef
 
 from linkml.generators import ContextGenerator, JSONLDGenerator, OwlSchemaGenerator
 from linkml.generators.jsonldcontextgen import ContextGenerator as FrameContextGenerator
 from linkml.generators.jsonldcontextgen import cli as jsonld_context_cli
 from linkml.generators.owlgen import cli as owl_cli
+from linkml.generators.pythongen import PythonGenerator
+from linkml.generators.shaclgen import ShaclGenerator
 from linkml.utils.deprecation import EMITTED, XSD_ANYURI_AS_IRI_OPTION
+from linkml_runtime import SchemaView
+from linkml_runtime.dumpers import rdflib_dumper
+from linkml_runtime.utils.compile_python import compile_python
 from tests.linkml.utils.compare_jsonld_context import CompareJsonldContext
 from tests.linkml.utils.validate_jsonld_context import RdfExpectations
 
@@ -1161,7 +1167,7 @@ def _ctx_for_yaml(yaml_text: str, tmp_path, **kwargs) -> dict:
     return json.loads(ctx_text)["@context"]
 
 
-ELIGIBLE_ENUM_SCHEMA = """\
+ENUM_WITH_MEANINGS_SCHEMA = """\
     id: https://example.org/test
     name: test
     default_prefix: test
@@ -1193,62 +1199,168 @@ ELIGIBLE_ENUM_SCHEMA = """\
 """
 
 
-def test_eligible_enum_gets_vocab_coercion(tmp_path):
-    """Enum where all values have meanings with matching text gets @type: @vocab."""
-    ctx = _ctx_for_yaml(ELIGIBLE_ENUM_SCHEMA, tmp_path)
+def test_enum_with_meanings_gets_a_term_per_value(tmp_path):
+    """An enum whose values all have a meaning gets ``@type: @vocab`` and one term per value."""
+    ctx = _ctx_for_yaml(ENUM_WITH_MEANINGS_SCHEMA, tmp_path)
 
     slot_ctx = ctx["favorite_color"]
-    assert slot_ctx["@type"] == "@vocab", "Eligible enum slot should have @type: @vocab"
-    assert "@context" in slot_ctx
-    scoped = slot_ctx["@context"]
-    assert scoped["@vocab"] == "https://example.org/myns/"
-    # SKOS mappings preserved for backward compat with structured values
-    assert scoped["meaning"] == "@id"
-    assert scoped["text"] == "skos:notation"
-    assert scoped["description"] == "skos:prefLabel"
+    assert slot_ctx["@type"] == "@vocab"
+    assert slot_ctx["@context"] == {
+        # SKOS mappings preserved for structured values
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id",
+        "Red": "https://example.org/myns/Red",
+        "Green": "https://example.org/myns/Green",
+        "Blue": "https://example.org/myns/Blue",
+    }
 
 
-INELIGIBLE_TEXT_MISMATCH_SCHEMA = """\
+SCOPED_ENUM_OVERRIDE_SCHEMA = """\
     id: https://example.org/test
     name: test
     default_prefix: test
     prefixes:
       linkml: https://w3id.org/linkml/
       test: https://example.org/test/
-      codes: https://example.org/codes/
+      myns: https://example.org/myns/
     imports:
       - linkml:types
     enums:
-      EventType:
+      Color:
         permissible_values:
-          HIRE:
-            meaning: codes:001
-          FIRE:
-            meaning: codes:002
+          Red:
+            meaning: myns:Red
+          Blue:
+            meaning: myns:Blue
     slots:
-      event_type:
-        slot_uri: test:eventType
-        range: EventType
+      color:
+        slot_uri: test:color
+        range: uriorcurie
+      label:
+        slot_uri: test:label
+        range: Color
+      shade:
+        slot_uri: test:shade
+        range: string
     classes:
-      Event:
-        class_uri: test:Event
+      Thing:
+        class_uri: test:Thing
         slots:
-          - event_type
+          - color
+          - label
+          - shade
+      Painted:
+        class_uri: test:Painted
+        slots:
+          - color
+          - label
+          - shade
+        slot_usage:
+          color:
+            range: Color
+          label:
+            range: string
+          shade:
+            range: Color
 """
 
 
-def test_text_mismatch_falls_back_to_enum_context(tmp_path):
-    """Enum where text != meaning local name falls back to ENUM_CONTEXT only."""
-    ctx = _ctx_for_yaml(INELIGIBLE_TEXT_MISMATCH_SCHEMA, tmp_path)
+def test_scoped_enum_override_keeps_the_enum_coercion(tmp_path):
+    """A slot_usage override to an enum gives the scoped term the enum slot's coercion.
 
-    slot_ctx = ctx["event_type"]
-    assert "@type" not in slot_ctx, "Ineligible enum should not get @type"
-    scoped = slot_ctx["@context"]
-    assert "@vocab" not in scoped, "Ineligible enum should not get scoped @vocab"
-    assert scoped["meaning"] == "@id"
+    The scoped term replaces the global one (JSON-LD 1.1 §4.1.8), so leaving the
+    enum's coercion out turned the values of a link slot into strings.
+    """
+    ctx = _ctx_for_yaml(SCOPED_ENUM_OVERRIDE_SCHEMA, tmp_path)
+    assert ctx["color"]["@type"] == "@id"
+    scoped = ctx["Painted"]["@context"]["color"]
+    assert scoped["@type"] == "@vocab"
+    for value in ("Red", "myns:Red", "https://example.org/myns/Red"):
+        doc = {"@context": ctx, "@id": "test:p1", "@type": "Painted", "color": value}
+        graph = Graph().parse(data=json.dumps(doc), format="json-ld")
+        assert graph.value(URIRef("https://example.org/test/p1"), URIRef("https://example.org/test/color")) == URIRef(
+            "https://example.org/myns/Red"
+        ), value
 
 
-INELIGIBLE_NO_MEANING_SCHEMA = """\
+def test_scoped_string_override_of_an_enum_slot_drops_the_enum_coercion(tmp_path):
+    """A slot_usage override from an enum to a string gives a plain scoped term."""
+    ctx = _ctx_for_yaml(SCOPED_ENUM_OVERRIDE_SCHEMA, tmp_path)
+    assert ctx["label"]["@type"] == "@vocab"
+    scoped = ctx["Painted"]["@context"]["label"]
+    assert "@type" not in scoped and "@context" not in scoped
+    doc = {"@context": ctx, "@id": "test:p1", "@type": "Painted", "label": "Red"}
+    graph = Graph().parse(data=json.dumps(doc), format="json-ld")
+    assert graph.value(URIRef("https://example.org/test/p1"), URIRef("https://example.org/test/label")) == Literal(
+        "Red"
+    )
+
+
+@pytest.mark.parametrize(
+    "class_term,expected",
+    [("Thing", Literal("Red")), ("Painted", URIRef("https://example.org/myns/Red"))],
+)
+def test_scoped_enum_override_of_a_string_slot_expands_to_the_meaning(tmp_path, class_term, expected):
+    """A string slot narrowed to an enum with meanings gives the meaning's IRI in that class only."""
+    ctx = _ctx_for_yaml(SCOPED_ENUM_OVERRIDE_SCHEMA, tmp_path)
+    doc = {"@context": ctx, "@id": "test:p1", "@type": class_term, "shade": "Red"}
+    graph = Graph().parse(data=json.dumps(doc), format="json-ld")
+    assert graph.value(URIRef("https://example.org/test/p1"), URIRef("https://example.org/test/shade")) == expected
+
+
+def test_skos_prefix_is_emitted_only_with_an_enum_context(tmp_path):
+    """Comparing an enum override with the global slot does not emit the ``skos`` prefix."""
+    (tmp_path / "base.yaml").write_text(
+        textwrap.dedent(
+            """\
+            id: https://example.org/base
+            name: base
+            default_prefix: test
+            prefixes:
+              linkml: https://w3id.org/linkml/
+              test: https://example.org/test/
+              myns: https://example.org/myns/
+            imports:
+              - linkml:types
+            enums:
+              Color:
+                permissible_values:
+                  Red:
+                    meaning: myns:Red
+            slots:
+              label:
+                slot_uri: test:label
+                range: Color
+            """
+        ),
+        encoding="utf-8",
+    )
+    schema = """\
+        id: https://example.org/test
+        name: test
+        default_prefix: test
+        prefixes:
+          linkml: https://w3id.org/linkml/
+          test: https://example.org/test/
+        imports:
+          - linkml:types
+          - base
+        classes:
+          Painted:
+            class_uri: test:Painted
+            slots:
+              - label
+            slot_usage:
+              label:
+                range: Color
+    """
+    ctx = _ctx_for_yaml(schema, tmp_path, exclude_imports=True)
+    assert "skos" not in ctx
+    assert "@context" not in ctx["Painted"]
+
+
+NO_MEANING_SCHEMA = """\
     id: https://example.org/test
     name: test
     default_prefix: test
@@ -1276,57 +1388,34 @@ INELIGIBLE_NO_MEANING_SCHEMA = """\
 """
 
 
-def test_no_meaning_falls_back_to_enum_context(tmp_path):
-    """Enum where some values lack meaning falls back to ENUM_CONTEXT."""
-    ctx = _ctx_for_yaml(INELIGIBLE_NO_MEANING_SCHEMA, tmp_path)
+@pytest.mark.parametrize(
+    "meanings,warned",
+    [pytest.param({}, False, id="no-meaning"), pytest.param({"happy": "test:Happy"}, True, id="mixed")],
+)
+def test_enum_with_a_value_without_meaning_loads_its_values_as_literals(tmp_path, caplog, meanings, warned):
+    """An enum with a value without a meaning gets no ``@vocab`` coercion, so its values load as literals.
 
-    slot_ctx = ctx["mood"]
-    assert "@type" not in slot_ctx
-    scoped = slot_ctx["@context"]
-    assert "@vocab" not in scoped
+    ``@type: @vocab`` would turn the value without a meaning into an IRI too, where
+    gen-shacl's ``sh:in`` lists its text as a literal. For a mixed enum, values with a
+    meaning then load unlike their IRIs in ``sh:in``, which the generator warns about.
+    """
+    schema = NO_MEANING_SCHEMA
+    for text, meaning in meanings.items():
+        schema = schema.replace(f"          {text}:\n", f"          {text}:\n            meaning: {meaning}\n")
+    ctx = _ctx_for_yaml(schema, tmp_path)
 
-
-INELIGIBLE_MIXED_NS_SCHEMA = """\
-    id: https://example.org/test
-    name: test
-    default_prefix: test
-    prefixes:
-      linkml: https://w3id.org/linkml/
-      test: https://example.org/test/
-      ns1: https://example.org/ns1/
-      ns2: https://example.org/ns2/
-    imports:
-      - linkml:types
-    enums:
-      MixedEnum:
-        permissible_values:
-          Foo:
-            meaning: ns1:Foo
-          Bar:
-            meaning: ns2:Bar
-    slots:
-      mixed:
-        slot_uri: test:mixed
-        range: MixedEnum
-    classes:
-      Container:
-        class_uri: test:Container
-        slots:
-          - mixed
-"""
+    assert "@type" not in ctx["mood"]
+    doc = {"@context": ctx, "@id": "test:p1", "mood": "happy"}
+    graph = Graph().parse(data=json.dumps(doc), format="json-ld")
+    assert graph.value(URIRef("https://example.org/test/p1"), URIRef("https://example.org/test/mood")) == Literal(
+        "happy"
+    )
+    warnings = [r.getMessage() for r in caplog.records if r.levelname == "WARNING" and "MoodEnum" in r.getMessage()]
+    assert bool(warnings) is warned
+    assert all("sad" in message for message in warnings)
 
 
-def test_mixed_namespaces_falls_back_to_enum_context(tmp_path):
-    """Enum with values from different namespaces falls back to ENUM_CONTEXT."""
-    ctx = _ctx_for_yaml(INELIGIBLE_MIXED_NS_SCHEMA, tmp_path)
-
-    slot_ctx = ctx["mixed"]
-    assert "@type" not in slot_ctx
-    scoped = slot_ctx["@context"]
-    assert "@vocab" not in scoped
-
-
-def test_eligible_enum_bare_string_expands_to_iri(tmp_path):
+def test_enum_bare_string_expands_to_iri(tmp_path):
     """End-to-end: bare string enum value expands to the correct IRI.
 
     Verifies the generated context enables the JSON-LD 1.1 expansion
@@ -1336,7 +1425,7 @@ def test_eligible_enum_bare_string_expands_to_iri(tmp_path):
     """
     from rdflib import Graph, URIRef
 
-    ctx = _ctx_for_yaml(ELIGIBLE_ENUM_SCHEMA, tmp_path)
+    ctx = _ctx_for_yaml(ENUM_WITH_MEANINGS_SCHEMA, tmp_path)
 
     doc = {
         "@context": ctx,
@@ -1354,7 +1443,7 @@ def test_eligible_enum_bare_string_expands_to_iri(tmp_path):
     assert str(objects[0]) == "https://example.org/myns/Red"
 
 
-def test_eligible_enum_structured_value_still_works(tmp_path):
+def test_enum_structured_value_still_works(tmp_path):
     """Structured enum value {text, meaning} still expands correctly.
 
     The combined context (@type: @vocab + SKOS mappings) supports both
@@ -1364,7 +1453,7 @@ def test_eligible_enum_structured_value_still_works(tmp_path):
     """
     from rdflib import Graph, URIRef
 
-    ctx = _ctx_for_yaml(ELIGIBLE_ENUM_SCHEMA, tmp_path)
+    ctx = _ctx_for_yaml(ENUM_WITH_MEANINGS_SCHEMA, tmp_path)
 
     doc = {
         "@context": ctx,
@@ -1384,6 +1473,190 @@ def test_eligible_enum_structured_value_still_works(tmp_path):
     # The meaning → @id mapping makes the structured value a node with @id
     assert isinstance(subjects[0], URIRef), f"Expected URIRef, got {type(subjects[0]).__name__}: {subjects[0]}"
     assert str(subjects[0]) == "https://example.org/myns/Red"
+
+
+MEANINGS_SCHEMA = """
+id: https://example.org/e
+name: e
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ex: https://example.org/e/
+  other: https://example.org/other/
+imports: [linkml:types]
+default_prefix: ex
+default_range: string
+enums:
+  Color:
+    permissible_values:
+      red: {meaning: ex:Red}
+      blue: {meaning: other:Blue}
+      HIRE: {meaning: other:001}
+      big red: {meaning: ex:BigRed}
+      text: {meaning: ex:Text}
+      description: {meaning: ex:Description}
+      meaning: {meaning: ex:Meaning}
+      "ex:Green": {meaning: ex:Green}
+      "a/b": {meaning: ex:a/b}
+slots:
+  shade: {}
+classes:
+  Container:
+    tree_root: true
+    attributes:
+      things: {range: Thing, multivalued: true, inlined_as_list: true}
+  Thing:
+    class_uri: ex:Thing
+    slots: [shade]
+    attributes:
+      id: {identifier: true, range: uriorcurie}
+      color: {range: Color}
+  Painted:
+    is_a: Thing
+    class_uri: ex:Painted
+    slot_usage:
+      shade: {range: Color}
+  Tinted:
+    is_a: Thing
+    class_uri: ex:Tinted
+    attributes:
+      shade: {range: Color}
+"""
+
+MEANINGS = {
+    "red": "https://example.org/e/Red",
+    "blue": "https://example.org/other/Blue",
+    "HIRE": "https://example.org/other/001",
+    "big red": "https://example.org/e/BigRed",
+    "text": "https://example.org/e/Text",
+    "description": "https://example.org/e/Description",
+    "meaning": "https://example.org/e/Meaning",
+    "ex:Green": "https://example.org/e/Green",
+    "a/b": "https://example.org/e/a/b",
+}
+
+
+@pytest.fixture(scope="module")
+def meanings_artifacts(tmp_path_factory) -> tuple[str, dict, object, Graph]:
+    """The schema path, generated context, compiled Python module and gen-shacl shapes of MEANINGS_SCHEMA."""
+    schema = tmp_path_factory.mktemp("meanings") / "schema.yaml"
+    schema.write_text(MEANINGS_SCHEMA, encoding="utf-8")
+    context = json.loads(ContextGenerator(str(schema)).serialize())["@context"]
+    module = compile_python(PythonGenerator(str(schema)).serialize())
+    shapes = Graph().parse(data=ShaclGenerator(str(schema)).serialize(), format="turtle")
+    return str(schema), context, module, shapes
+
+
+@pytest.mark.parametrize("text", MEANINGS)
+@pytest.mark.parametrize(
+    "class_name,slot",
+    [
+        pytest.param("Thing", "color", id="slot-range"),
+        pytest.param("Painted", "shade", id="slot_usage-override"),
+        pytest.param("Tinted", "shade", id="attribute-override"),
+    ],
+)
+def test_enum_value_loads_as_the_term_rdflib_dumper_writes(meanings_artifacts, text, class_name, slot):
+    """An enum value with a meaning loads through the context as the meaning's IRI.
+
+    That is the RDF term ``rdflib_dumper`` writes and gen-shacl's ``sh:in`` lists,
+    whatever the value's text and the meaning's prefix, and also where a class
+    narrows the slot's range to the enum.
+    """
+    schema, context, module, shapes = meanings_artifacts
+    subject, predicate = URIRef("https://example.org/e/t"), URIRef(f"https://example.org/e/{slot}")
+    dumped = rdflib_dumper.as_rdf_graph(
+        module.Container(things=[getattr(module, class_name)(id="ex:t", **{slot: text})]), SchemaView(schema)
+    )
+    doc = {"@context": context, "things": [{"@type": class_name, "id": "ex:t", slot: text}]}
+    loaded = Graph().parse(data=json.dumps(doc), format="json-ld")
+
+    assert (
+        set(loaded.objects(subject, predicate)) == set(dumped.objects(subject, predicate)) == {URIRef(MEANINGS[text])}
+    )
+    conforms, _, report = pyshacl_validate(loaded, shacl_graph=shapes)
+    assert conforms, report
+
+
+@pytest.mark.parametrize("text", ["ex:Green", "https://example.org/e/Green", "other:Blue"])
+def test_enum_value_written_as_its_meaning_keeps_that_iri(meanings_artifacts, text):
+    """A value written as a meaning's CURIE or IRI still IRI-expands to that meaning."""
+    _, context, _, _ = meanings_artifacts
+    doc = {"@context": context, "@id": "ex:t", "color": text}
+    loaded = Graph().parse(data=json.dumps(doc), format="json-ld")
+    expected = {"other:Blue": MEANINGS["blue"]}.get(text, MEANINGS["ex:Green"])
+    assert set(loaded.objects(URIRef("https://example.org/e/t"), URIRef("https://example.org/e/color"))) == {
+        URIRef(expected)
+    }
+
+
+@pytest.mark.parametrize(
+    "text,meaning,warning",
+    [
+        pytest.param("", "ex:Empty", "cannot be a JSON-LD term", id="empty"),
+        pytest.param("@foo", "ex:Foo", "cannot be a JSON-LD term", id="keyword-form"),
+        pytest.param("x:y", "ex:XY", "expands to x:y", id="colon"),
+        pytest.param("a/b", "other:AB", "expands to https://example.org/e/a/b", id="slash"),
+        pytest.param("_:b", "ex:B", "expands to _:b", id="blank-node"),
+    ],
+)
+def test_enum_value_that_cannot_be_a_term_is_left_out_with_a_warning(tmp_path, caplog, text, meaning, warning):
+    """A value whose text cannot be a JSON-LD term for its meaning gets no term, and a warning.
+
+    JSON-LD 1.1 API §4.2.2 (Create Term Definition) rejects an empty term, ignores a
+    term of the form of a keyword, and requires a term with a ``:`` or a ``/`` to
+    IRI-expand to its own IRI mapping. The other values keep their meanings.
+    """
+    schema = f"""
+        id: https://example.org/e
+        name: e
+        prefixes:
+          linkml: https://w3id.org/linkml/
+          ex: https://example.org/e/
+          other: https://example.org/other/
+        imports: [linkml:types]
+        default_prefix: ex
+        default_range: string
+        enums:
+          Color:
+            permissible_values:
+              red: {{meaning: ex:Red}}
+              "{text}": {{meaning: {meaning}}}
+        classes:
+          Thing:
+            attributes:
+              color: {{range: Color}}
+    """
+    ctx = _ctx_for_yaml(schema, tmp_path)
+
+    assert text not in ctx["color"]["@context"]
+    warnings = [r.getMessage() for r in caplog.records if r.levelname == "WARNING"]
+    assert len(warnings) == 1
+    assert warnings[0].startswith(f"Enum Color: value '{text}' {warning}")
+    meaning_iri = meaning.replace("ex:", "https://example.org/e/").replace("other:", "https://example.org/other/")
+    assert meaning_iri in warnings[0]
+
+    def loaded(value: str) -> set:
+        doc = {"@context": ctx, "@id": "ex:t", "color": value}
+        graph = Graph().parse(data=json.dumps(doc), format="json-ld")
+        return set(graph.objects(URIRef("https://example.org/e/t"), URIRef("https://example.org/e/color")))
+
+    assert loaded("red") == {URIRef("https://example.org/e/Red")}
+    assert URIRef(meaning_iri) not in loaded(text)
+
+
+@pytest.mark.parametrize("key", ["text", "description", "meaning"])
+def test_enum_value_named_like_a_structured_value_key_replaces_it_with_a_warning(meanings_artifacts, caplog, key):
+    """A value named like a key of structured enum values replaces that key in the enum's context.
+
+    The value loads as its meaning (see the round-trip test above), so the key no
+    longer maps a structured value's field; the generator warns about it.
+    """
+    schema, *_ = meanings_artifacts
+    context = json.loads(ContextGenerator(schema).serialize())["@context"]
+    assert context["color"]["@context"][key] == MEANINGS[key]
+    assert f"Enum Color: value '{key}' replaces the '{key}' key of structured enum values in the JSON-LD context." in [
+        r.getMessage() for r in caplog.records
+    ]
 
 
 @pytest.mark.parametrize("use_curies", [True, False])
@@ -1415,19 +1688,6 @@ def test_use_uris(caplog, input_path, use_curies):
         assert "schema_location" in ctx
         assert "SarefEvent" in ctx
         assert "saref_location" in ctx
-
-
-def test_kitchen_sink_employment_event_type_falls_back(kitchen_sink_path):
-    """Kitchen sink EmploymentEventType (HIRE→bizcodes:001) must fall back."""
-    ctx_text = ContextGenerator(kitchen_sink_path).serialize()
-    ctx = json.loads(ctx_text)["@context"]
-
-    # EmploymentEventType has text!=local (HIRE vs 001)
-    # Slots using this enum should not get @type: @vocab
-    if "employed_at" in ctx:
-        slot_def = ctx["employed_at"]
-        if isinstance(slot_def, dict) and "@context" in slot_def:
-            assert "@vocab" not in slot_def.get("@context", {})
 
 
 @pytest.mark.parametrize("use_curies", [True, False])
@@ -1627,6 +1887,13 @@ def test_context_with_a_json_ld_1_1_construct_declares_it(tmp_path):
             {},
             True,
             id="enum",
+        ),
+        pytest.param(
+            PLAIN_SCHEMA + "  Tagged:\n    slots: [shade]\n    slot_usage:\n      shade: {range: Color}\n"
+            "slots:\n  shade: {}\nenums:\n  Color:\n    permissible_values: {red: {meaning: ex:Red}}\n",
+            {},
+            True,
+            id="enum-override",
         ),
     ],
 )

@@ -53,6 +53,64 @@ derived from ``string`` with ``uri: xsd:anyURI`` keeps URI references as
 ``xsd:anyURI`` literals (see
 :ref:`links-and-uri-references`).
 
+Enum values
+^^^^^^^^^^^
+
+When every permissible value of an enum has a ``meaning``, a slot with that enum
+as its range gets ``"@type": "@vocab"`` and a scoped context with one term per
+value. A value then loads as its meaning's IRI, the same RDF term that
+``rdflib_dumper`` writes and that gen-shacl lists in ``sh:in``. For this enum
+(``ex`` is ``https://example.org/``):
+
+.. code:: yaml
+
+    enums:
+      Color:
+        permissible_values:
+          red: {meaning: ex:Red}
+          big red: {meaning: other:BigRed}
+
+a slot ``color`` with the range ``Color`` gets this entry:
+
+.. code:: json
+
+    "color": {
+      "@type": "@vocab",
+      "@context": {
+        "text": "skos:notation",
+        "description": "skos:prefLabel",
+        "meaning": "@id",
+        "red": "https://example.org/Red",
+        "big red": "https://example.org/other/BigRed"
+      },
+      "@id": "color"
+    }
+
+``@type: @vocab`` IRI-expands a string value with the vocab flag set, and that
+expansion returns the IRI mapping of the term with the value's name
+(`JSON-LD 1.1 API §5.3.2 <https://www.w3.org/TR/json-ld11-api/#value-expansion>`__,
+step 2, and `§5.2.2 <https://www.w3.org/TR/json-ld11-api/#iri-expansion>`__, step 4).
+A value written as its meaning's CURIE or IRI expands to that IRI as well. A class
+that narrows a slot's range to such an enum through ``slot_usage`` or
+``attributes`` gets the same entry in its class-scoped context.
+
+The ``text``, ``description`` and ``meaning`` keys map the fields of a structured
+``{text, description, meaning}`` value. In these cases the generator logs a
+warning that names the enum and the value:
+
+* A value named ``text``, ``description`` or ``meaning`` replaces that key.
+* A value that cannot be a JSON-LD term
+  (`JSON-LD 1.1 API §4.2.2 <https://www.w3.org/TR/json-ld11-api/#create-term-definition>`__)
+  gets no term and does not load as its meaning: the empty string, and a text of the
+  form of a keyword, such as ``@foo``.
+* A text that contains a ``/``, or a ``:`` that is not its first or last character,
+  is a valid term only if it IRI-expands to its own meaning, as ``ex:Red`` does with
+  the meaning ``ex:Red``. Such a text gets no term, because it needs none. The
+  generator warns if the text expands to another IRI.
+* An enum with a value without a ``meaning`` gets no ``@vocab`` coercion, because
+  that value would load as an IRI where ``sh:in`` lists it as a literal. All its
+  values load as literals, so a value with a ``meaning`` does not match ``sh:in``.
+
 JSON-LD version
 ^^^^^^^^^^^^^^^
 
