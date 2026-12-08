@@ -6533,10 +6533,46 @@ def _inner(**conditions: dict) -> dict:
             {"levels": {"minimum_value": 10}}, _REQUIRE_NOTE, {"levels": [12, 15]}, False, id="every-value-holds"
         ),
         pytest.param({"levels": {"minimum_value": 10}}, _REQUIRE_NOTE, {"levels": [12, 3]}, True, id="one-value-fails"),
-        # a nested range_expression, whose inner conditions hold for an absent inner slot
+        # a nested range_expression, which a precondition takes in its "definitely true" form:
+        # an inner condition that doesn't state presence also requires its inner slot
         pytest.param({"part": _DEPTH_AT_MOST_ZERO}, _REQUIRE_NOTE, {"part": {"depth": -1}}, False, id="nested-holds"),
         pytest.param({"part": _DEPTH_AT_MOST_ZERO}, _REQUIRE_NOTE, {"part": {"depth": 5}}, True, id="nested-fails"),
-        pytest.param({"part": _DEPTH_AT_MOST_ZERO}, _REQUIRE_NOTE, {"part": {}}, False, id="nested-inner-absent"),
+        pytest.param({"part": _DEPTH_AT_MOST_ZERO}, _REQUIRE_NOTE, {"part": {}}, True, id="nested-inner-absent"),
+        pytest.param(
+            {"part": _inner(sub=_DEPTH_AT_MOST_ZERO)},
+            _REQUIRE_NOTE,
+            {"part": {"sub": {}}},
+            True,
+            id="two-hops-inner-absent",
+        ),
+        pytest.param(
+            {"part": _inner(depth={"value_presence": "UNCOMMITTED", "maximum_value": 0})},
+            _REQUIRE_NOTE,
+            {"part": {}},
+            True,
+            id="nested-inner-uncommitted-absent",
+        ),
+        pytest.param(
+            {"part": _inner(marks={"has_member": {"minimum_value": 1}})},
+            _REQUIRE_NOTE,
+            {"part": {}},
+            True,
+            id="nested-inner-has-member-absent",
+        ),
+        pytest.param(
+            {"parts": {"has_member": _DEPTH_AT_MOST_ZERO}},
+            _REQUIRE_NOTE,
+            {"parts": [{}]},
+            True,
+            id="member-inner-absent",
+        ),
+        pytest.param(
+            {"parts": {"has_member": _DEPTH_AT_MOST_ZERO}},
+            _REQUIRE_NOTE,
+            {"parts": [{}, {"depth": 0}]},
+            False,
+            id="member-inner-present",
+        ),
         pytest.param({"part": _DEPTH_AT_MOST_ZERO}, _REQUIRE_NOTE, {}, True, id="nested-container-absent"),
         pytest.param(
             {"part": {"required": False, **_DEPTH_AT_MOST_ZERO}}, _REQUIRE_NOTE, {}, False, id="optional-container"
@@ -6652,6 +6688,27 @@ def _inner(**conditions: dict) -> dict:
         pytest.param(_IF_MODE_M, {"part": _DEPTH_AT_MOST_ZERO}, {"mode": "m"}, False, id="post-nested-absent"),
         pytest.param(
             _IF_MODE_M, {"part": _DEPTH_AT_MOST_ZERO}, {"mode": "m", "part": {}}, True, id="post-nested-inner-absent"
+        ),
+        pytest.param(
+            _IF_MODE_M,
+            {"part": _inner(sub=_DEPTH_AT_MOST_ZERO)},
+            {"mode": "m", "part": {"sub": {}}},
+            True,
+            id="post-two-hops-inner-absent",
+        ),
+        pytest.param(
+            _IF_MODE_M,
+            {"part": _inner(marks={"has_member": {"minimum_value": 1}})},
+            {"mode": "m", "part": {}},
+            False,
+            id="post-nested-inner-has-member-absent",
+        ),
+        pytest.param(
+            _IF_MODE_M,
+            {"parts": {"has_member": _DEPTH_AT_MOST_ZERO}},
+            {"mode": "m", "parts": [{}]},
+            True,
+            id="post-member-inner-absent",
         ),
         pytest.param(
             _IF_MODE_M,
@@ -6905,7 +6962,7 @@ _PART_WITH_SOME_MARK_10 = {"part": _inner(marks={"has_member": {"minimum_value":
             _PART_WITH_SOME_MARK_10, _REQUIRE_NOTE, " ; ex:part ex:p1 . ex:p1 ex:marks 3, 4", False, id="inner-none"
         ),
         pytest.param(
-            _PART_WITH_SOME_MARK_10, _REQUIRE_NOTE, ' ; ex:part ex:p1 . ex:p1 ex:label "l"', True, id="inner-absent"
+            _PART_WITH_SOME_MARK_10, _REQUIRE_NOTE, ' ; ex:part ex:p1 . ex:p1 ex:label "l"', False, id="inner-absent"
         ),
         pytest.param(
             {**_PART_WITH_SOME_MARK_10, "levels": {"minimum_value": 0}},
@@ -6919,9 +6976,9 @@ _PART_WITH_SOME_MARK_10 = {"part": _inner(marks={"has_member": {"minimum_value":
 def test_compose_has_member_with_value_operators(pre, post, data, violates):
     """``has_member`` holds when some value satisfies its value operators, in a
     postcondition, a precondition and a nested condition alike, next to value
-    operators that every value must satisfy.  An absent slot fails a
-    precondition, which requires its slot, violates a closed-world
-    postcondition, and satisfies a nested condition, which does not."""
+    operators that every value must satisfy.  ``has_member`` asks for a
+    value, so an absent slot fails a precondition and a nested condition and
+    violates a closed-world postcondition."""
     schema = _compose_schema(_rule(pre, post))
     _, focus_nodes = _validate_rules(schema, f'{_COMP_PREFIXES}ex:x a ex:Thing ; ex:mode "m"{data} .')
     assert EX_COMP.x in focus_nodes if violates else EX_COMP.x not in focus_nodes
@@ -7423,14 +7480,15 @@ def test_compose_several_absent_preconditions_each_hold(values, violates):
     [
         pytest.param({"maximum_value": 0}, "ex:s1 ex:depth -1 .", True, id="referenced-node-satisfies"),
         pytest.param({"maximum_value": 0}, "ex:s1 ex:depth 5 .", False, id="referenced-node-fails"),
-        pytest.param({"maximum_value": 0}, "", True, id="referenced-node-not-described"),
+        pytest.param({"maximum_value": 0}, "", False, id="referenced-node-not-described"),
         pytest.param({"maximum_value": 0, "required": True}, "", False, id="required-on-undescribed-node"),
     ],
 )
 def test_compose_range_expression_on_a_reference(inner, site, violates):
     """On a slot that references a node instead of inlining it, a nested
     condition applies to the referenced node's triples in the data graph; a
-    node the graph does not describe has none.  JSON has only the identifier
+    node the graph does not describe has none, so a precondition, which
+    requires its inner slots, does not hold.  JSON has only the identifier
     there, so the expectations are explicit."""
     rule = _rule({"site": _inner(depth=inner)}, _REQUIRE_NOTE)
     data = f"{_COMP_PREFIXES}ex:x a ex:Thing ; ex:site ex:s1 . {site}"
