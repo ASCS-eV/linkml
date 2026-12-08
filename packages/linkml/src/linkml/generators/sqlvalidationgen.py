@@ -21,6 +21,7 @@ from linkml_runtime.linkml_model.meta import (
     AnonymousClassExpression,
     AnonymousSlotExpression,
     ClassRule,
+    PresenceEnum,
     SlotDefinition,
 )
 from linkml_runtime.utils.formatutils import underscore
@@ -197,16 +198,36 @@ class SQLValidationGenerator(Generator):
             # RelationalModelTransformer removes rules
             for class_name in source_sv.all_classes():
                 class_def = source_sv.get_class(class_name)
-                if not class_def.rules:
-                    continue
                 if class_def.abstract or class_def.mixin:
                     continue
-                identifier_slot_name = self._identifier_slot_name(source_sv.class_induced_slots(class_name))
+                rules = self._class_rules(source_sv, class_name)
+                if not rules:
+                    continue
+                class_slots = source_sv.class_induced_slots(class_name)
+                identifier_slot_name = self._identifier_slot_name(class_slots)
+                # A multivalued slot has no column in the class's table: the relational
+                # transform moves it to a linking table.
+                list_slots = {name for s in class_slots if s.multivalued for name in (s.name, s.alias) if name}
                 # Rules reference slots by schema name (or alias); map them to the SQL
                 # column names.
                 column_name_map = self._column_name_map(source_sv, class_name)
-                for rule in class_def.rules:
+                for rule in rules:
                     if rule.deactivated:
+                        continue
+                    referenced = {
+                        name
+                        for expr in (rule.preconditions, rule.postconditions)
+                        if expr
+                        for name in expr.slot_conditions
+                    }
+                    if referenced & list_slots:
+                        # Fail closed: a condition on a column that does not exist would make
+                        # the database reject the whole script.
+                        logger.warning(
+                            f"Could not generate rule-based query for class '{class_name}': the rule refers to "
+                            f"multivalued slots ({', '.join(sorted(referenced & list_slots))}), which have no "
+                            "column in the class's table. Skipping the rule."
+                        )
                         continue
                     rule = copy.deepcopy(rule)
                     for expr in (rule.preconditions, rule.postconditions):
@@ -288,6 +309,26 @@ class SQLValidationGenerator(Generator):
             "-- ===================================================================="
         )
         return header
+
+    @staticmethod
+    def _class_rules(sv: SchemaView, class_name: str) -> list[ClassRule]:
+        """
+        Collect the rules that apply to the instances of a class.
+
+        The metamodel's ``rules`` are "the collection of rules that apply to all members of
+        this class", and an instance of a class is a member of each of its reflexive ancestors
+        by ``is_a`` and ``mixins`` (the ``ClassRange`` check of the specification's validation
+        section). So a class's table is checked against the rules of the class and of its
+        ancestors, including abstract classes and mixins, which have no table of their own.
+
+        :param sv: SchemaView of the source schema, which still has the rules
+        :param class_name: Name of the class
+        :return: The rules, the class's own first, each once
+        """
+        rules: list[ClassRule] = []
+        for ancestor in sv.class_ancestors(class_name):
+            rules.extend(rule for rule in sv.get_class(ancestor).rules if rule not in rules)
+        return rules
 
     @staticmethod
     def _identifier_slot_name(slots: list[SlotDefinition]) -> str | None:
@@ -720,8 +761,13 @@ class SQLValidationGenerator(Generator):
         if slot_condition.pattern is not None:
             conditions.append(self._pattern_condition(col, slot_condition.pattern, negate=negate))
 
-        if slot_condition.required:
+        # value_presence takes precedence over required: PRESENT asks for a value, ABSENT for none
+        if slot_condition.value_presence == PresenceEnum(PresenceEnum.PRESENT) or (
+            slot_condition.value_presence is None and slot_condition.required
+        ):
             conditions.append(self._required_condition(col, negate=negate))
+        elif slot_condition.value_presence == PresenceEnum(PresenceEnum.ABSENT):
+            conditions.append(self._required_condition(col, negate=not negate))
 
         return conditions
 
