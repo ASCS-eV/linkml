@@ -1350,7 +1350,9 @@ class ShaclGenerator(Generator):
         JSON Schema generator decides whether a rule condition requires its
         property: by default a precondition does, a postcondition unless the
         rule is ``open_world`` ("the postconditions may be omitted in instance
-        data", metamodel), and an inner condition of a nested expression never.
+        data", metamodel).  An inner condition of a nested expression decides
+        by :func:`~linkml.generators.common.class_expression.value_bounds`
+        instead (:meth:`_nested_violations`).
         """
         if condition.value_presence is not None:
             return PresenceEnum(condition.value_presence)
@@ -1363,10 +1365,10 @@ class ShaclGenerator(Generator):
     ) -> list[str] | None:
         """The SPARQL filters that hold when *slot* of ``$this`` satisfies the precondition *condition*:
         the slot is present (by default) or absent as :meth:`_presence` decides, and nothing violates it."""
-        checked = self._condition_violations(site, slot, condition, "$this", var, _PRESENT, "precondition")
-        if checked is None:
+        violations = self._condition_violations(site, slot, condition, "$this", var, "precondition", True)
+        if violations is None:
             return None
-        presence, violations = checked
+        presence = self._presence(condition, _PRESENT)
         value = f"$this <{self._slot_iri(slot)}> {var} ."
         filters: list[str] = []
         if presence == _PRESENT:
@@ -1385,11 +1387,10 @@ class ShaclGenerator(Generator):
         (metamodel ``open_world``), so the slot is not required by default.
         """
         default = _UNCOMMITTED if open_world else _PRESENT
-        checked = self._condition_violations(site, slot, condition, "$this", "?value", default, "postcondition")
-        if checked is None:
+        violations = self._condition_violations(site, slot, condition, "$this", "?value", "postcondition", False)
+        if violations is None:
             return None
-        presence, violations = checked
-        presence_violation = self._presence_violation("$this", slot, "?value", presence)
+        presence_violation = self._presence_violation("$this", slot, "?value", self._presence(condition, default))
         violations = [presence_violation, *violations] if presence_violation else violations
         if not violations:
             self._skip_rule(site, f"its postcondition on slot {slot.name!r} constrains nothing")
@@ -1413,21 +1414,22 @@ class ShaclGenerator(Generator):
         condition: SlotDefinition,
         subject: str,
         var: str,
-        default: PresenceEnum,
         role: str,
-    ) -> tuple[PresenceEnum, list[str]] | None:
-        """The presence the *role* *condition* on *slot* of *subject* requires, and its other violations.
+        definite: bool,
+    ) -> list[str] | None:
+        """The patterns by which *slot* of *subject* violates the *role* *condition*, other than by its presence.
 
         A value bound to *var* violates the value operators or the
-        ``range_expression`` (:meth:`_value_violations`); ``has_member`` is
-        violated when the slot has values and none satisfies the member
-        condition.
+        ``range_expression`` (:meth:`_value_violations`), the latter in the
+        "definitely true" form with *definite*, otherwise in its "not false"
+        form; ``has_member`` is violated when the slot has values and none
+        satisfies the member condition.
         """
         operators = self._set_operator_fields(condition)
         if not operators <= self._CONDITION_OPERATORS:
             self._skip_rule(site, self._unsupported(slot, operators, self._CONDITION_OPERATORS, role))
             return None
-        violations = self._value_violations(site, slot, condition, subject, var)
+        violations = self._value_violations(site, slot, condition, subject, var, definite)
         if violations is None:
             return None
         member_condition = condition.has_member
@@ -1437,7 +1439,7 @@ class ShaclGenerator(Generator):
                 self._skip_rule(site, self._unsupported(slot, member_operators, self._VALUE_OPERATORS, "has_member"))
                 return None
             member = f"{var}_member"
-            member_violations = self._value_violations(site, slot, member_condition, subject, member)
+            member_violations = self._value_violations(site, slot, member_condition, subject, member, definite)
             if member_violations is None:
                 return None
             iri = self._slot_iri(slot)
@@ -1446,21 +1448,21 @@ class ShaclGenerator(Generator):
                 f"FILTER EXISTS {{ {subject} <{iri}> {var}_any . }} "
                 f"FILTER NOT EXISTS {{ {subject} <{iri}> {member} .{satisfied} }}"
             )
-        return self._presence(condition, default), violations
+        return violations
 
     def _value_violations(
-        self, site: _RuleSite, slot: SlotDefinition, condition: SlotDefinition, subject: str, var: str
+        self, site: _RuleSite, slot: SlotDefinition, condition: SlotDefinition, subject: str, var: str, definite: bool
     ) -> list[str] | None:
         """The patterns matching a value *var* of *slot* of *subject* that violates a value operator of *condition*.
 
         The value operators are tested on the value itself, a
-        ``range_expression`` on the value's own slots
+        ``range_expression`` on the value's own slots, in the form *definite*
         (:meth:`_nested_violations`).
         """
         value = f"{subject} <{self._slot_iri(slot)}> {var} ."
         violations: list[str] = []
         if condition.range_expression is not None:
-            nested = self._nested_violations(site, slot, condition.range_expression, var)
+            nested = self._nested_violations(site, slot, condition.range_expression, var, definite)
             if nested is None:
                 return None
             violations.extend(f"{value} {violation}" for violation in nested)
@@ -1472,17 +1474,20 @@ class ShaclGenerator(Generator):
         return violations
 
     def _nested_violations(
-        self, site: _RuleSite, slot: SlotDefinition, expression: AnonymousClassExpression, node: str
+        self, site: _RuleSite, slot: SlotDefinition, expression: AnonymousClassExpression, node: str, definite: bool
     ) -> list[str] | None:
         """The patterns by which an object *node*, a value of *slot*, violates the class expression *expression*.
 
         *expression* must consist of slot conditions on the slot's range class,
-        resolved in that class's induced context.  Each one holds for an absent
-        inner slot unless it requires the slot (:meth:`_presence`), as a slot
-        constraint applies to the values present and as the JSON Schema
-        generator reads a nested expression.  On a reference that is not
-        inlined, the conditions apply to the referenced node's triples in the
-        data graph.
+        resolved in that class's induced context.  Whether one requires its
+        inner slot is decided by
+        :func:`~linkml.generators.common.class_expression.value_bounds` in the
+        form *definite*, as the JSON Schema generator decides it for a nested
+        expression: in the "not false" form of a postcondition a condition
+        holds for an absent inner slot unless it states presence, and in the
+        "definitely true" form of a precondition it also requires the slot.
+        On a reference that is not inlined, the conditions apply to the
+        referenced node's triples in the data graph.
         """
         sv = self.schemaview
         operators = self._set_operator_fields(expression)
@@ -1502,10 +1507,13 @@ class ShaclGenerator(Generator):
             if inner is None:
                 return None
             var = f"{node}_{index}"
-            checked = self._condition_violations(site, inner, condition, node, var, _UNCOMMITTED, "inner condition")
-            if checked is None:
+            inner_violations = self._condition_violations(
+                site, inner, condition, node, var, "inner condition", definite
+            )
+            if inner_violations is None:
                 return None
-            presence, inner_violations = checked
+            lower, upper = value_bounds(condition, definite)
+            presence = _PRESENT if lower else _ABSENT if upper == 0 else _UNCOMMITTED
             presence_violation = self._presence_violation(node, inner, var, presence)
             if presence_violation:
                 violations.append(presence_violation)

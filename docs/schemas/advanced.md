@@ -96,7 +96,7 @@ A slot's [range_expression](https://w3id.org/linkml/range_expression) constrains
 
 A slot's [has_member](https://w3id.org/linkml/has_member) asks for at least one value satisfying its expression. A slot without a value, absent or empty, has no member, so it fails `has_member`.
 
-[Rules](#rules) are read differently: their preconditions require their slots, and so do their postconditions unless the rule is `open_world`.
+[Rules](#rules) are read differently: their preconditions require their slots, and so do their postconditions unless the rule is `open_world`. A rule applies only when its preconditions are definitely true, so a condition in a precondition's `range_expression` also requires its slot, unless it states presence.
 
 ### Unions as ranges
 
