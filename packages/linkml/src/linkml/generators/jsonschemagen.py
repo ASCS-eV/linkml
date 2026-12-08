@@ -18,6 +18,7 @@ from linkml.generators.common.class_expression import (
     CLASS_EXPRESSION_OPERATORS,
     class_membership,
     has_slot_conditions,
+    states_presence,
     value_bounds,
 )
 from linkml.generators.common.lifecycle import LifecycleMixin
@@ -577,48 +578,41 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
         for ancestor_class_name in self.schemaview.class_ancestors(cls.name):
             ancestor_class = self.schemaview.get_class(ancestor_class_name)
             for rule in ancestor_class.rules:
-                subschema = JsonSchema()
-
-                open_world = rule.open_world
-                if open_world is None:
-                    open_world = False
-
-                if_subschema = self.get_subschema_for_anonymous_class(rule.preconditions, properties_required=True)
-                if if_subschema:
-                    subschema["if"] = if_subschema
-
+                if rule.deactivated:
+                    # "a deactivated rule is not executed by the rules engine" (metamodel)
+                    continue
+                open_world = bool(rule.open_world)
+                # A rule fires when its preconditions definitely hold and is violated when its
+                # postconditions are definitely false.
+                if_subschema = self.get_subschema_for_anonymous_class(
+                    rule.preconditions, properties_required=True, owner=cls, definite=True
+                )
                 then_subschema = self.get_subschema_for_anonymous_class(
-                    rule.postconditions, properties_required=not open_world
+                    rule.postconditions, properties_required=not open_world, owner=cls
                 )
-                if then_subschema:
-                    subschema["then"] = then_subschema
-
-                # same as required requirements as postconditions?
                 else_subschema = self.get_subschema_for_anonymous_class(
-                    rule.elseconditions, properties_required=not open_world
+                    rule.elseconditions, properties_required=not open_world, owner=cls
                 )
-                if else_subschema:
-                    subschema["else"] = else_subschema
+                if if_subschema:
+                    subschema = JsonSchema({"if": if_subschema})
+                    subschema.add_keyword("then", then_subschema)
+                    subschema.add_keyword("else", else_subschema)
+                    rule_subschemas.append(subschema)
 
-                rule_subschemas.append(subschema)
+                if rule.bidirectional and if_subschema and then_subschema:
+                    # the postconditions entail the preconditions, so the forms swap
+                    inverse_if = self.get_subschema_for_anonymous_class(
+                        rule.postconditions, properties_required=not open_world, owner=cls, definite=True
+                    )
+                    inverse_then = self.get_subschema_for_anonymous_class(
+                        rule.preconditions, properties_required=True, owner=cls
+                    )
+                    rule_subschemas.append(JsonSchema({"if": inverse_if, "then": inverse_then}))
 
-                if rule.bidirectional:
-                    inverse_subschema = JsonSchema()
-
-                    if then_subschema:
-                        inverse_subschema["if"] = then_subschema
-
-                    if if_subschema:
-                        inverse_subschema["then"] = if_subschema
-
-                    rule_subschemas.append(inverse_subschema)
-
-        if len(rule_subschemas) == 1:
+        if len(rule_subschemas) == 1 and set(rule_subschemas[0]) <= {"if", "then", "else"}:
             class_subschema.update(rule_subschemas[0])
-        elif len(rule_subschemas) > 1:
-            if "allOf" not in class_subschema:
-                class_subschema["allOf"] = []
-            class_subschema["allOf"].extend(rule_subschemas)
+        elif rule_subschemas:
+            class_subschema.setdefault("allOf", []).extend(rule_subschemas)
 
         # A class expression constrains every instance of its class, so a class carries the
         # expressions of its ancestors and mixins, translated in its own context.
@@ -706,52 +700,9 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
         conjuncts: list[JsonSchema] = []
         for slot_name, condition in expr.slot_conditions.items():
             slot = self._class_expression_slot(cls, slot_name) or condition
-            if self.use_curies:
-                prop_name = self._curie(slot)
-            else:
-                prop_name = self.aliased_slot_name(slot)
-            values = self._value_subschema(slot, condition, definite)
-            lower, upper = value_bounds(condition, definite)
-            member = None
-            if condition.has_member is not None:
-                if slot.multivalued:
-                    member = self.get_subschema_for_member(slot, condition.has_member, definite)
-                else:
-                    self._warn_has_member_on_single_valued(slot)
-            if slot.multivalued and self._inlined_as_dict(slot):
-                # the values of a slot inlined as a dict are the values of the dict
-                prop = JsonSchema({"type": "object", "additionalProperties": values})
-                prop.add_keyword("minProperties", lower or None)
-                prop.add_keyword("maxProperties", upper)
-                if member is not None:
-                    prop.setdefault("allOf", []).append(self._some_dict_value(member))
-            elif slot.multivalued:
-                prop = JsonSchema.array_of(values, include_null=False, required=False)
-                prop.add_keyword("minItems", lower or None)
-                prop.add_keyword("maxItems", upper)
-                prop.add_keyword("contains", member)
-            else:
-                prop = values
-            if condition.range is not None:
-                # the values in the representation of the slot, as a list, a dict or a single value
-                typed = self.get_subschema_for_slot(
-                    SlotDefinition(
-                        slot.name,
-                        range=condition.range,
-                        multivalued=slot.multivalued,
-                        inlined=slot.inlined,
-                        inlined_as_list=slot.inlined_as_list,
-                    ),
-                    include_null=False,
-                )
-                prop = JsonSchema({"allOf": [prop, typed]}) if prop else typed
-            if slot.multivalued:
-                subschema.add_property(prop_name, prop, value_required=lower > 0)
-            else:
-                subschema.add_property(prop_name, prop, value_required=lower > 0, value_disallowed=upper == 0)
-                if lower > 1:
-                    # a single-valued slot holds at most one value
-                    conjuncts.append(JsonSchema({"not": {}}))
+            self._add_slot_condition(
+                subschema, conjuncts, slot, condition, definite, *value_bounds(condition, definite)
+            )
         for operator in CLASS_EXPRESSION_OPERATORS:
             members = getattr(expr, operator) or []
             if members:
@@ -774,6 +725,90 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
         if conjuncts:
             subschema.setdefault("allOf", []).extend(conjuncts)
         return subschema
+
+    def _add_slot_condition(
+        self,
+        subschema: JsonSchema,
+        conjuncts: list[JsonSchema],
+        slot: SlotDefinition,
+        condition: SlotDefinition | AnonymousSlotExpression,
+        definite: bool,
+        lower: int,
+        upper: int | None,
+        optional: bool = False,
+    ) -> None:
+        """Add the property of *slot* under the slot condition *condition* to *subschema*.
+
+        The values must satisfy the value operators, the ``range`` and the
+        ``range_expression`` of *condition*, the latter in the form *definite*;
+        every value its ``all_members`` and one of them its ``has_member``, each
+        a value expression (:meth:`get_subschema_for_member`).  The slot holds
+        between *lower* and *upper* values, where an empty list or dict counts as
+        no value, as ``value_presence`` defines for lists; a single-valued slot
+        that must hold more than one value adds an unsatisfiable member to
+        *conjuncts*.  With *optional* the slot may also be absent or empty.
+        """
+        # Identifier properties are the JSON-LD @id alias; never CURIE-key them.
+        if self.use_curies and not slot.identifier:
+            prop_name = self._curie(slot)
+        else:
+            prop_name = self.aliased_slot_name(slot)
+        values = self._value_subschema(slot, condition, definite)
+        member = None
+        if condition.all_members is not None:
+            if slot.multivalued:
+                every = self.get_subschema_for_member(slot, condition.all_members, definite)
+                values = JsonSchema({"allOf": [values, every]}) if values else every
+            else:
+                self._warn_member_on_single_valued(slot, "all_members")
+        if condition.has_member is not None:
+            if slot.multivalued:
+                member = self.get_subschema_for_member(slot, condition.has_member, definite)
+            else:
+                self._warn_member_on_single_valued(slot, "has_member")
+        if slot.multivalued and self._inlined_as_dict(slot):
+            # the values of a slot inlined as a dict are the values of the dict
+            prop = JsonSchema({"type": "object", "additionalProperties": values})
+            prop.add_keyword("minProperties", lower or None)
+            prop.add_keyword("maxProperties", upper)
+            if member is not None:
+                prop.setdefault("allOf", []).append(self._some_dict_value(member))
+        elif slot.multivalued:
+            prop = JsonSchema.array_of(values, include_null=False, required=False)
+            prop.add_keyword("minItems", lower or None)
+            prop.add_keyword("maxItems", upper)
+            prop.add_keyword("contains", member)
+        else:
+            prop = values
+        if condition.range is not None:
+            # the values in the representation of the slot, as a list, a dict or a single value
+            typed = self.get_subschema_for_slot(
+                SlotDefinition(
+                    slot.name,
+                    range=condition.range,
+                    multivalued=slot.multivalued,
+                    inlined=slot.inlined,
+                    inlined_as_list=slot.inlined_as_list,
+                ),
+                include_null=False,
+            )
+            prop = JsonSchema({"allOf": [prop, typed]}) if prop else typed
+        if slot.multivalued:
+            if optional and lower > 0:
+                empty = {"maxProperties": 0} if self._inlined_as_dict(slot) else {"maxItems": 0}
+                prop = JsonSchema({"anyOf": [empty, prop]})
+            subschema.add_property(prop_name, prop, value_required=lower > 0 and not optional)
+        else:
+            # a single-valued slot holds at most one value
+            impossible = lower > 1
+            subschema.add_property(
+                prop_name,
+                prop,
+                value_required=lower > 0 and not optional,
+                value_disallowed=upper == 0 or (optional and impossible),
+            )
+            if impossible and not optional:
+                conjuncts.append(JsonSchema({"not": {}}))
 
     def _inlined_as_dict(self, slot: SlotDefinition) -> bool:
         """Whether the values of multivalued *slot* are inlined as a dict, keyed by their identifier."""
@@ -835,10 +870,10 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
         return collection["additionalProperties"] if collection.is_object else collection["items"]
 
     @staticmethod
-    def _warn_has_member_on_single_valued(slot: SlotDefinition | AnonymousSlotExpression) -> None:
-        """Warn that the ``has_member`` of *slot* is ignored: a member is a value of a multivalued slot."""
+    def _warn_member_on_single_valued(slot: SlotDefinition | AnonymousSlotExpression, field: str) -> None:
+        """Warn that *field* of *slot* is ignored: it constrains the values of a multivalued slot."""
         logger.warning(
-            "Slot %r: has_member is not translated to JSON Schema, because the slot is not multivalued.", slot.name
+            "Slot %r: %s is not translated to JSON Schema, because the slot is not multivalued.", slot.name, field
         )
 
     @staticmethod
@@ -883,53 +918,66 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
         return JsonSchema({"if": {"type": "object"}, "then": subschema})
 
     def get_subschema_for_anonymous_class(
-        self, cls: AnonymousClassExpression, properties_required: bool = False
+        self,
+        cls: AnonymousClassExpression,
+        properties_required: bool = False,
+        owner: ClassDefinition | None = None,
+        definite: bool = False,
     ) -> None | JsonSchema:
+        """The subschema of the rule condition *cls* of a rule that applies to the class *owner*.
+
+        Each slot condition constrains the slot as induced for *owner*, so
+        ``slot_usage`` applies, as in a class-level expression
+        (:meth:`_add_slot_condition`), with ``range_expression`` in the form
+        *definite*.  ``value_presence`` and ``required`` say whether the slot
+        must be present.  Otherwise it must be if *properties_required*, as a
+        cardinality or ``has_member`` may also demand; without
+        *properties_required*, as in an open-world postcondition, the slot may
+        be absent or empty.
+        """
         if not cls:
             return None
 
         subschema = JsonSchema()
-        for slot in cls.slot_conditions.values():
-            # Anonymous slot expressions don't carry the underlying slot's `identifier` or
-            # `multivalued` flags, so look them up on the schema's slot definition.
-            base_slot = self.schemaview.get_slot(slot.name) if slot.name else None
-            # Identifier slots retain their slot-name alias, matching the direct
-            # class-slot path and the JSON-LD @id context entry.
-            if self.use_curies and not (base_slot is not None and base_slot.identifier):
-                prop_name = self._curie(slot)
-            else:
-                prop_name = self.aliased_slot_name(slot)
-            prop = self.get_subschema_for_slot(slot, omit_type=True, include_null=False)
-            # Wrap multivalued slots so item-level constraints apply.
-            if base_slot is not None and base_slot.multivalued and not prop.is_array:
-                prop = JsonSchema.array_of(prop, include_null=False, required=False)
-            value_required = False
-            value_disallowed = False
-            if slot.value_presence:
-                if slot.value_presence == PresenceEnum(PresenceEnum.PRESENT):
-                    value_required = True
-                elif slot.value_presence == PresenceEnum(PresenceEnum.ABSENT):
-                    value_disallowed = True
-            elif slot.required is not None:
-                value_required = slot.required
-            else:
-                value_required = properties_required
-            subschema.add_property(prop_name, prop, value_required=value_required, value_disallowed=value_disallowed)
+        conjuncts: list[JsonSchema] = []
+        for slot_name, condition in cls.slot_conditions.items():
+            slot = self._class_expression_slot(owner, slot_name) or condition
+            lower, upper = value_bounds(condition, definite=False)
+            explicit = condition.required is not None or condition.value_presence is not None
+            optional = False
+            if not explicit and not states_presence(condition):
+                if properties_required:
+                    lower = max(lower, 1)
+            elif not explicit and not properties_required:
+                # an open-world postcondition "may be omitted in instance data" (metamodel open_world)
+                optional = True
+            self._add_slot_condition(subschema, conjuncts, slot, condition, definite, lower, upper, optional)
+        if conjuncts:
+            subschema.setdefault("allOf", []).extend(conjuncts)
 
         if cls.any_of is not None and len(cls.any_of) > 0:
-            subschema["anyOf"] = [self.get_subschema_for_anonymous_class(c, properties_required) for c in cls.any_of]
+            subschema["anyOf"] = [
+                self.get_subschema_for_anonymous_class(c, properties_required, owner, definite) for c in cls.any_of
+            ]
 
         if cls.all_of is not None and len(cls.all_of) > 0:
-            subschema["allOf"] = [self.get_subschema_for_anonymous_class(c, properties_required) for c in cls.all_of]
+            subschema.setdefault("allOf", []).extend(
+                [self.get_subschema_for_anonymous_class(c, properties_required, owner, definite) for c in cls.all_of]
+            )
 
         if cls.exactly_one_of is not None and len(cls.exactly_one_of) > 0:
             subschema["oneOf"] = [
-                self.get_subschema_for_anonymous_class(c, properties_required) for c in cls.exactly_one_of
+                self.get_subschema_for_anonymous_class(c, properties_required, owner, definite)
+                for c in cls.exactly_one_of
             ]
 
         if cls.none_of is not None and len(cls.none_of) > 0:
+            # the members in the opposite form: none_of holds definitely when each member is definitely false
             subschema["not"] = {
-                "anyOf": [self.get_subschema_for_anonymous_class(c, properties_required) for c in cls.none_of]
+                "anyOf": [
+                    self.get_subschema_for_anonymous_class(c, properties_required, owner, not definite)
+                    for c in cls.none_of
+                ]
             }
 
         if cls.is_a is not None:
@@ -1206,7 +1254,7 @@ class JsonSchemaGenerator(Generator, LifecycleMixin):
             prop.update(own_constraints)
             if slot.has_member is not None and not omit_type:
                 # with omit_type, the caller translates has_member for the slot the condition names
-                self._warn_has_member_on_single_valued(slot)
+                self._warn_member_on_single_valued(slot, "has_member")
 
         if prop.is_object:
             prop.add_keyword("minProperties", slot.minimum_cardinality)
