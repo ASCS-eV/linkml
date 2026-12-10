@@ -389,6 +389,16 @@ class OwlSchemaGenerator(Generator):
             None,
         )
 
+    def _top_slot(self, slot: SlotDefinition) -> SlotDefinition:
+        """Return the un-induced schema-level slot named by *slot* (resolving underscored names), or *slot*."""
+        sv = self.schemaview
+        if slot.name in sv.all_slots(attributes=False):
+            return sv.get_slot(slot.name, attributes=False)
+        mapped = sv.slot_name_mappings().get(slot.name)
+        if mapped is not None and mapped.name in sv.all_slots(attributes=False):
+            return sv.get_slot(mapped.name, attributes=False)
+        return sv.get_slot(slot.name, attributes=True) or slot
+
     def _named_slot(
         self, slot: SlotDefinition, owner: ClassDefinition | AnonymousClassExpression | None
     ) -> SlotDefinition:
@@ -1011,7 +1021,7 @@ class OwlSchemaGenerator(Generator):
                     raise ValueError(f"Annotation property {slot.name!r} cannot be a condition of a class expression")
                 # An annotation property has no logical meaning (OWL 2 §10.1), so no restriction.
                 continue
-            top_slot = self._named_slot(slot, None)
+            top_slot = self._top_slot(slot)
             # An entry without ranges of its own has those of the slot it names in owner.
             kinds = self._entry_kinds(slot, owner or cls)
             reason = self._misfit(slot, owner or cls)
@@ -1032,18 +1042,20 @@ class OwlSchemaGenerator(Generator):
                 x = self.transform_class_slot_expression(cls, slot, slot, owltypes, owner=owner)
             if restricted and not x:
                 # An entry without a range of its own has the range of the slot it names in owner.
+                # If the slot itself defines boolean literal ranges (e.g. any_of) with no single range,
+                # preserve that expression instead of falling back to default_range.
+                if (
+                    kinds == {True}
+                    and top_slot is not slot
+                    and not slot.range
+                    and not self._declared_slot_range(top_slot)
+                    and self._range_kinds(top_slot, default=False)
+                ):
+                    x = self.transform_class_slot_expression(cls, top_slot, slot, owltypes, owner=owner) or RDFS.Literal
                 # A type whose values are nodes has no datatype to restrict to (see slot_node_owltypes).
                 range = named_slot.range
                 if range in sv.all_types() and self._type_values_are_nodes(range):
                     range = None
-                if (
-                    not range
-                    and kinds == {True}
-                    and top_slot is not slot
-                    and self._range_kinds(top_slot, default=False)
-                ):
-                    # the slot has ranges of its own, so the default range is not one of them
-                    x = self.transform_class_slot_expression(cls, top_slot, slot, owltypes, owner=owner) or RDFS.Literal
                 range = range or sv.schema.default_range
                 # A slot that ranges over nodes is an object property, so a datatype is no filler for it.
                 if x:
@@ -1125,7 +1137,9 @@ class OwlSchemaGenerator(Generator):
                     owl_exprs.append(self._add_cardinality_restriction(slot_uri, OWL.maxCardinality, max_card))
 
             if slot.has_member and restricted:
-                has_member_expr = self.transform_class_slot_expression(cls, slot.has_member, slot, owltypes, owner=owner)
+                has_member_expr = self.transform_class_slot_expression(
+                    cls, slot.has_member, slot, owltypes, owner=owner
+                )
                 if has_member_expr:
                     owl_exprs.append(self._some_values_from(slot_uri, has_member_expr))
         return self._intersection_of(owl_exprs)
@@ -1299,7 +1313,10 @@ class OwlSchemaGenerator(Generator):
         is_literal = None
         if owl_types:
             is_literal = RDFS.Datatype in owl_types
-        elif this_owl_types == {OWL.Thing}:
+        elif this_owl_types == {OWL.Thing} and not (
+            slot_range in sv.all_enums(imports=True)
+            or (slot_range in sv.all_types(imports=True) and not self._type_values_are_nodes(slot_range))
+        ):
             # the values of a class, or of a type whose values are nodes, are not literals
             is_literal = False
         constraints_exprs, constraints_owltypes = self.add_constraints(slot, is_literal=is_literal)
@@ -1804,7 +1821,7 @@ class OwlSchemaGenerator(Generator):
         kinds = self._range_kinds(slot, default=False)
         if kinds:
             return kinds
-        top_slot = self._named_slot(slot, None)
+        top_slot = self._top_slot(slot)
         if top_slot.name in sv.all_slots(attributes=False):
             slot_range = sv.induced_slot(top_slot.name).range
         else:
@@ -1828,7 +1845,7 @@ class OwlSchemaGenerator(Generator):
         ranges of its own has those of the slot it names in *owner* (:meth:`_entry_kinds`).
         """
         sv = self.schemaview
-        top_slot = self._named_slot(slot, None)
+        top_slot = self._top_slot(slot)
         kinds = self._entry_kinds(slot, owner)
         if len(kinds) > 1:
             return (

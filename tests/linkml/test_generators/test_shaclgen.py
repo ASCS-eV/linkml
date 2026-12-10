@@ -7,7 +7,6 @@ from typing import Any
 import pytest
 import rdflib
 import yaml
-
 from rdflib import RDF, RDFS, SH, XSD, Literal, URIRef
 from rdflib.collection import Collection
 
@@ -7681,6 +7680,7 @@ def test_shacl_cli_writes_utf8_under_cp1252_stdout() -> None:
     assert proc.returncode == 0, proc.stderr.decode("utf-8", errors="replace")
     parsed = rdflib.Graph().parse(data=proc.stdout.decode("utf-8"), format="turtle")
     assert len(parsed) > 0
+
 
 @pytest.mark.parametrize(
     ("value", "expected"),

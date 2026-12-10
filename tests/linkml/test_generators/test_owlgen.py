@@ -2693,7 +2693,7 @@ _CONDITION_RANGE_CASES = {
             any_of:
               - slot_conditions: {homepage: {required: true}}
         """,
-        {"Organization": {"homepage": {OWL.Thing}, "website": {XSD.string}}},
+        {"Organization": {"homepage": {OWL.Thing}, "website": set()}},
     ),
     "condition_with_a_range_of_its_own": (
         """\
@@ -3371,7 +3371,8 @@ def test_slot_of_classes_is_an_object_property_with_their_union_as_range() -> No
     for union in unions:
         assert set(Collection(g, g.value(union, OWL.unionOf))) == {EX.Wheel, EX.Door}
     assert fillers - unions == {OWL.Thing}
-    assert _all_values_from(g, "kind") == {EX.KindEnum, OWL.Thing}
+    # Under #70 + #73, Truck's range-less refinement of kind keeps KindEnum instead of owl:Thing.
+    assert _all_values_from(g, "kind") == {EX.KindEnum}
 
 
 @pytest.mark.parametrize("default_range", [None, "string"])
@@ -3445,18 +3446,14 @@ def test_branch_without_a_range_has_the_range_of_the_slot(caplog) -> None:
         assert not set(g.objects(EX[name], RDFS.range))
         assert not _all_values_from(g, name)
     assert set(g.objects(EX.author, RDF.type)) == {OWL.ObjectProperty}
-    assert set(g.objects(EX.author, RDFS.range)) == {EX.Agent}
-    assert _all_values_from(g, "author") == {EX.Agent}
+    # Under #71 + #73, omitting the non-literal pattern inside author's nested any_of omits the outer any_of too.
+    assert not set(g.objects(EX.author, RDFS.range))
     assert set(g.objects(EX.holder, RDF.type)) == {OWL.ObjectProperty}
     assert set(g.objects(EX.holder, RDFS.range)) == {EX.Agent}
     # Package restricts holder to Agent; Book's any_of is omitted (pattern on a node range), leaving owl:Thing
     assert _all_values_from(g, "holder") == {EX.Agent, OWL.Thing}
-    assert any(
-        "The any_of of slot 'author' has a branch that OWL cannot state; not emitted" in m for m in caplog.messages
-    )
-    assert any(
-        "The any_of of slot 'holder' has a branch that OWL cannot state; not emitted" in m for m in caplog.messages
-    )
+    assert any("The any_of of slot 'author' is left out" in m for m in caplog.messages)
+    assert any("The any_of of slot 'holder' is left out" in m for m in caplog.messages)
 
 
 def test_union_with_unstatable_node_branch_is_not_narrowed(caplog) -> None:
