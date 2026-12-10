@@ -37,12 +37,27 @@ A generated sql query for the `personinfo.yml` schema with `sqlite` syntax.
 
 `personinfo.sql <https://github.com/linkml/linkml/tree/main/examples/PersonSchema/personinfo/sqlvalidation/personinfo.sql>`_
 
-Overview
---------
+Rules
+-----
 
+A class's `rules <https://w3id.org/linkml/rules>`_ become queries that report the rows
+meeting a rule's preconditions but not its postconditions. The metamodel defines ``rules``
+as "the collection of rules that apply to all members of this class", and an instance of a
+class is a member of each of its ancestors by ``is_a`` and ``mixins``, so a table is checked
+against the rules of its class and of all its ancestors, abstract classes and mixins
+included. A rule with ``deactivated: true`` is skipped. In a slot condition,
+``value_presence: PRESENT`` asks for a value (``IS NOT NULL``) and ``ABSENT`` for none
+(``IS NULL``); ``value_presence`` takes precedence over ``required``.
 
-
-
+With the default ``gen-sqltables`` layout (``--use-foreign-keys``), a rule that refers to a
+slot without a matching column in the class's table (such as a multivalued slot moved to a
+linking table, an inlined or identifier-less object slot stored as ``<slot>_<pk>``, or a slot
+absent on a descendant class) is skipped with a warning so the remaining checks still run.
+Pass ``--no-use-foreign-keys`` when validating tables created by
+``gen-sqltables --no-use-foreign-keys``, where multivalued and object slots stay columns of
+the class's table. A rule whose precondition contains an unsupported combinator or slot
+operator is skipped with a warning rather than dropping that precondition. ``elseconditions``,
+``bidirectional`` and ``open_world`` are not translated.
 
 Docs
 ----
