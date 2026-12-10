@@ -5,7 +5,9 @@ import re
 import string
 from collections.abc import Callable
 from dataclasses import dataclass, fields
-from typing import ClassVar
+from datetime import date, time
+from decimal import Decimal, InvalidOperation
+from typing import Any, ClassVar
 
 import click
 from jsonasobj2 import JsonObj, as_dict
@@ -400,8 +402,20 @@ class ShaclGenerator(Generator):
                     prop_pv_literal(SH.maxCount, s.exact_cardinality)
                 elif not s.multivalued:
                     prop_pv_literal(SH.maxCount, 1)
-                prop_pv_literal(SH.minInclusive, s.minimum_value)
-                prop_pv_literal(SH.maxInclusive, s.maximum_value)
+                # A slot whose range is a type has its bounds merged with the type's in _add_type,
+                # or directly here when an explicit type range accompanies any_of.
+                if s.any_of and s.range in sv.all_types() and s.range != sv.schema.default_range:
+                    rt = sv.induced_type(s.range)
+                    self._add_bounds(
+                        prop_pv,
+                        f"Slot {c.name}.{s.name} (range {rt.name})",
+                        self._literal_datatype(s.range),
+                        (rt.minimum_value, s.minimum_value),
+                        (rt.maximum_value, s.maximum_value),
+                    )
+                elif s.any_of or s.range not in sv.all_types():
+                    prop_pv_literal(SH.minInclusive, s.minimum_value)
+                    prop_pv_literal(SH.maxInclusive, s.maximum_value)
 
                 all_classes = sv.all_classes()
                 if s.any_of:
@@ -425,16 +439,33 @@ class ShaclGenerator(Generator):
                         if r in all_classes:
                             self._add_class(branch_pv, r)
                         elif r in sv.all_types():
-                            self._add_type(g, branch_pv, r)
+                            self._add_type(
+                                g,
+                                branch_pv,
+                                r,
+                                owner=f"Slot {c.name}.{s.name} (range {r})",
+                                minimum_value=any.minimum_value,
+                                maximum_value=any.maximum_value,
+                            )
                         elif r in sv.all_enums():
                             self._add_enum(g, branch_pv, r)
                         else:
                             add_simple_data_type(branch_pv, r)
-                        # Propagate pattern constraint to the branch node.
+                        # Propagate the value constraints of the branch to its node.
                         # A branch may combine range + pattern (e.g. range: string
                         # with pattern: "^...") or specify pattern alone (no range).
                         if any.pattern:
                             branch_pv(SH.pattern, Literal(regex_for_xpath(any.pattern)))
+                        if r not in sv.all_types():
+                            # A branch without a range constrains values of the slot's range.
+                            branch_range = r or s.range
+                            self._add_bounds(
+                                branch_pv,
+                                f"Slot {c.name}.{s.name} (range {branch_range})",
+                                self._literal_datatype(branch_range),
+                                (any.minimum_value,),
+                                (any.maximum_value,),
+                            )
                         if any.range_expression is not None:
                             self._add_range_expression(g, branch_pv, c, s, r, any.range_expression)
                         range_list.append(branch)
@@ -450,7 +481,7 @@ class ShaclGenerator(Generator):
                                 f" require range 'string' and not '{r}'"
                             )
 
-                    self._add_range(g, prop_pv, r, s)
+                    self._add_range(g, prop_pv, r, s, owner=f"Slot {c.name}.{s.name} (range {r})")
                     if r not in sv.all_types() and r not in sv.all_enums():
                         # _add_type and _add_enum write them together with the values the range allows
                         self._add_in(g, prop_pv, *self._allowed_values(s), name=s.name)
@@ -1895,7 +1926,14 @@ class ShaclGenerator(Generator):
             return sv.get_uri(slot, expand=True)
         return sv.expand_curie(f"{sv.schema.default_prefix}:{underscore(slot.name)}")
 
-    def _add_range(self, g: Graph, func: Callable, r: ElementName, slot: SlotDefinition | None = None) -> None:
+    def _add_range(
+        self,
+        g: Graph,
+        func: Callable,
+        r: ElementName,
+        slot: SlotDefinition | None = None,
+        owner: str | None = None,
+    ) -> None:
         """Add the value-type constraint for range *r*: a class, type, enum or built-in datatype."""
         sv = self.schemaview
         if r in sv.all_classes():
@@ -1908,7 +1946,15 @@ class ShaclGenerator(Generator):
                 else:
                     func(SH.nodeKind, SH.BlankNodeOrIRI)
         elif r in sv.all_types():
-            self._add_type(g, func, r, slot)
+            self._add_type(
+                g,
+                func,
+                r,
+                slot=slot,
+                owner=owner,
+                minimum_value=slot.minimum_value if slot else None,
+                maximum_value=slot.maximum_value if slot else None,
+            )
         elif r in sv.all_enums():
             self._add_enum(g, func, r, slot)
         else:
@@ -1934,19 +1980,31 @@ class ShaclGenerator(Generator):
         TermKind.BLANK_NODE_OR_IRI: SH.BlankNodeOrIRI,
     }
 
-    def _add_type(self, g: Graph, func: Callable, r: ElementName, slot: SlotDefinition | None = None) -> None:
-        """Add the constraints of the type *r* with *func*: its node kind or datatype, for literals its pattern,
-        and the values that *slot* and a literal type allow (:meth:`_add_in`)."""
+    def _add_type(
+        self,
+        g: Graph,
+        func: Callable,
+        r: ElementName,
+        slot: SlotDefinition | None = None,
+        owner: str | None = None,
+        minimum_value: Any = None,
+        maximum_value: Any = None,
+    ) -> None:
+        """Add the constraints of type *r* with *func*: its node kind or datatype, for literals its
+        pattern, the values that *slot* and a literal type allow (:meth:`_add_in`), and the bounds
+        of *r* merged with those of the slot or ``any_of`` branch (:meth:`_add_bounds`)."""
         sv = self.schemaview
         # Types can inherit URI and pattern constraints.
         rt = sv.induced_type(r)
         term = type_term(sv, r) if rt.uri else None
         restricted: list[SlotDefinition | TypeDefinition] = [] if slot is None else [slot]
+        datatype = None
         if term is not None and term.kind.is_node:
             func(SH.nodeKind, self._SH_NODE_KINDS[term.kind])
         elif term is not None:
+            datatype = URIRef(term.datatype)
             func(SH.nodeKind, SH.Literal)
-            func(SH.datatype, URIRef(term.datatype))
+            func(SH.datatype, datatype)
             if rt.pattern:
                 func(SH.pattern, Literal(regex_for_xpath(rt.pattern)))
             restricted.append(rt)
@@ -1955,6 +2013,67 @@ class ShaclGenerator(Generator):
         else:
             logger.error(f"No URI for type {rt.name}")
         self._add_in(g, func, *self._allowed_values(*restricted), name=slot.name if slot else r)
+        self._add_bounds(
+            func,
+            owner or f"Range {rt.name!r}",
+            datatype,
+            (rt.minimum_value, minimum_value),
+            (rt.maximum_value, maximum_value),
+        )
+
+    def _literal_datatype(self, r: ElementName | None) -> URIRef | None:
+        """Return the datatype of the literal values of range ``r``, or None if its values are not literals."""
+        sv = self.schemaview
+        if r in sv.all_types():
+            term = type_term(sv, r) if sv.induced_type(r).uri else None
+            return URIRef(term.datatype) if term is not None and not term.kind.is_node else None
+        return simple_data_type(r)
+
+    @staticmethod
+    def _add_bounds(
+        func: Callable, owner: str, datatype: URIRef | None, minimums: tuple[Any, ...], maximums: tuple[Any, ...]
+    ) -> None:
+        """Add the tightest of ``minimums`` and of ``maximums`` as sh:minInclusive and sh:maxInclusive.
+
+        All the bounds hold, and SHACL allows one value of each per shape, so only the tightest is kept.
+        A bound that SHACL cannot compare with values of ``datatype`` would reject every value,
+        so it is skipped with a warning.
+        """
+        for predicate, values, tightest in ((SH.minInclusive, minimums, max), (SH.maxInclusive, maximums, min)):
+            bounds = []
+            for value in values:
+                if value is None:
+                    continue
+                bound = bound_literal(value, datatype)
+                if bound is None:
+                    if datatype is None:
+                        logger.warning(
+                            "%s has bound %r, which SHACL cannot compare with non-literal values; skipping it.",
+                            owner,
+                            value,
+                        )
+                    else:
+                        logger.warning(
+                            "%s has bound %r, which SHACL cannot compare with values of datatype %s; skipping it.",
+                            owner,
+                            value,
+                            datatype,
+                        )
+                else:
+                    bounds.append(bound)
+            if (
+                len(bounds) > 1
+                and datatype in (XSD.dateTime, XSD.time)
+                and {getattr(b.value, "tzinfo", None) is not None for b in bounds} == {True, False}
+            ):
+                logger.warning(
+                    "%s mixes zoned and zone-less %s bounds; skipping them.",
+                    owner,
+                    datatype,
+                )
+                continue
+            if bounds:
+                func(predicate, tightest(bounds))
 
     def _allowed_values(self, *elements: SlotDefinition | TypeDefinition | None) -> list[list[Node]]:
         """The lists of values that *elements* allow: one for each ``equals_string`` and ``equals_string_in``, and
@@ -2089,10 +2208,84 @@ class ShaclGenerator(Generator):
         return list_node
 
 
+def simple_data_type(r: ElementName | None) -> URIRef | None:
+    """Return the datatype of the built-in LinkML type named ``r``, or None if there is none."""
+    return next((datatype.uri_ref for datatype in ShaclDataType if datatype.linkml_type == r), None)
+
+
 def add_simple_data_type(func: Callable, r: ElementName) -> None:
-    for datatype in list(ShaclDataType):
-        if datatype.linkml_type == r:
-            func(SH.datatype, datatype.uri_ref)
+    datatype = simple_data_type(r)
+    if datatype is not None:
+        func(SH.datatype, datatype)
+
+
+_NUMERIC_DATATYPES = frozenset(
+    XSD[name]
+    for name in (
+        "decimal",
+        "float",
+        "double",
+        "integer",
+        "nonPositiveInteger",
+        "negativeInteger",
+        "long",
+        "int",
+        "short",
+        "byte",
+        "nonNegativeInteger",
+        "unsignedLong",
+        "unsignedInt",
+        "unsignedShort",
+        "unsignedByte",
+        "positiveInteger",
+    )
+)
+# SPARQL 1.1 (§17.3) orders xsd:dateTime, and SHACL engines also order date and time as XPath does
+# (op:date-less-than, op:time-less-than). XPath defines no < or <= operator for gYear and the other partial dates.
+_TEMPORAL_DATATYPES = frozenset(XSD[name] for name in ("date", "dateTime", "dateTimeStamp", "time"))
+
+
+def bound_literal(value: Any, datatype: URIRef | None) -> Literal | None:
+    """Return the SHACL bound for ``value`` against values of ``datatype``, or None if SHACL cannot compare them.
+
+    A numeric bound keeps the range datatype when it is a valid value of it, else it falls back to
+    xsd:integer or xsd:decimal, which compare with every numeric value:
+
+    >>> bound_literal(0.5, XSD.integer)
+    rdflib.term.Literal('0.5', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#decimal'))
+    >>> bound_literal(1e-07, XSD.decimal)
+    rdflib.term.Literal('0.0000001', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#decimal'))
+    >>> bound_literal(0, XSD.positiveInteger)
+    rdflib.term.Literal('0', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#integer'))
+    >>> bound_literal("2000-01-01", XSD.date)
+    rdflib.term.Literal('2000-01-01', datatype=rdflib.term.URIRef('http://www.w3.org/2001/XMLSchema#date'))
+    >>> bound_literal(1900, XSD.gYear) is None
+    True
+    """
+    if datatype in _NUMERIC_DATATYPES:
+        if isinstance(value, bool):
+            return None
+        try:
+            number = Decimal(str(value))
+        except InvalidOperation:
+            return None
+        if not number.is_finite():
+            return None
+        # XSD decimal and integer lexical forms have no exponent.
+        if number == number.to_integral_value():
+            lexical = str(int(number))
+            bound = Literal(lexical, datatype=datatype)
+            return bound if not bound.ill_typed else Literal(lexical, datatype=XSD.integer)
+        lexical = format(number, "f")
+        target = datatype if datatype in (XSD.decimal, XSD.float, XSD.double) else XSD.decimal
+        return Literal(lexical, datatype=target)
+    if datatype in _TEMPORAL_DATATYPES:
+        lexical = value.isoformat() if isinstance(value, date | time) else str(value)
+        bound = Literal(lexical, datatype=datatype)
+        return None if bound.ill_typed else bound
+    if datatype == XSD.string and isinstance(value, str):
+        return Literal(value)
+    return None
 
 
 @shared_arguments(ShaclGenerator)
