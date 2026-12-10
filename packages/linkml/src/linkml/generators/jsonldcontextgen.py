@@ -12,8 +12,16 @@ from typing import Any
 import click
 from jsonasobj2 import JsonObj, as_json
 from rdflib import SKOS, XSD, Namespace
+from rdflib.plugins.shared.jsonld.context import Context as JsonLdContext
 
 from linkml._version import __version__
+from linkml.generators.common.prefixes import (
+    added_preferred_prefixes,
+    normalize_prefixes_option,
+    preferred_prefixes,
+    standardize_prefix,
+    standardize_values,
+)
 from linkml.utils.deprecation import XSD_ANYURI_AS_IRI_OPTION, deprecated_fields, deprecation_warning
 from linkml.utils.generator import Generator, shared_arguments
 from linkml_runtime.linkml_model.meta import ClassDefinition, EnumDefinition, SlotDefinition
@@ -26,6 +34,9 @@ ENUM_CONTEXT = {
     "description": "skos:prefLabel",
     "meaning": "@id",
 }
+
+# The form of a JSON-LD keyword, the ABNF rule "@"1*ALPHA (JSON-LD 1.1 API §4.2.2)
+KEYWORD_FORM = re.compile(r"@[A-Za-z]+")
 
 
 @deprecated_fields({"emit_metadata": "metadata"})
@@ -52,6 +63,9 @@ class ContextGenerator(Generator):
     prefixes: bool | None = True
     flatprefixes: bool | None = False
     fix_multivalue_containers: bool | None = False
+    normalize_prefixes: bool = False
+    """Also define the conventional prefix names of :mod:`linkml.generators.common.prefixes`,
+    e.g. ``dc`` where the schema declares ``dce``, and write compact IRIs with them."""
     exclude_imports: bool = False
     """If True, elements from imported schemas won't be included in the generated context"""
     exclude_external_imports: bool = False
@@ -70,6 +84,7 @@ class ContextGenerator(Generator):
     _local_slots: set | None = field(default=None, repr=False)
     _external_classes: set | None = field(default=None, repr=False)
     _external_slots: set | None = field(default=None, repr=False)
+    _enum_coercions: dict[str, dict] = field(default_factory=dict, repr=False)
     use_curies: bool = False
     """If true, use class_uri/slot_uri CURIEs as class and non-identifier slot
     context keys. Identifier slots retain their slot-name key and map to ``@id``.
@@ -126,6 +141,8 @@ class ContextGenerator(Generator):
         return external_classes, external_slots
 
     def visit_schema(self, base: str | Namespace | None = None, output: str | None = None, **_):
+        # Whether a class or slot definition carries a scoped context, a JSON-LD 1.1 construct
+        self._uses_scoped_contexts = False
         # Add any explicitly declared prefixes
         for prefix in self.schema.prefixes.values():
             self.emit_prefixes.add(prefix.prefix_prefix)
@@ -178,15 +195,26 @@ class ContextGenerator(Generator):
             comments.source = self.schema.source_file
             context.comments = comments
         context_content = {"xsd": "http://www.w3.org/2001/XMLSchema#"}
+        uses_prefix_flag = False
         if base:
             base = str(base)
             if "://" not in base:
                 self.context_body["@base"] = os.path.relpath(base, os.path.dirname(self.schema.source_file))
             else:
                 self.context_body["@base"] = base
+        preferred = None
+        if self.normalize_prefixes and prefixes:
+            preferred = added_preferred_prefixes(
+                preferred_prefixes(self.prefix_schemaview()),
+                {prefix: str(self.namespaces[prefix]) for prefix in self.emit_prefixes},
+                terms=self.context_body.keys() | self.slot_class_maps.keys(),
+            )
         if prefixes:
-            for prefix in sorted(self.emit_prefixes):
-                url = str(self.namespaces[prefix])
+            urls = {prefix: str(self.namespaces[prefix]) for prefix in self.emit_prefixes}
+            if preferred is not None:
+                urls |= {record.prefix: record.uri_prefix for record in preferred.records}
+            for prefix in sorted(urls):
+                url = urls[prefix]
                 # Derived from line # ~5223 in pyld/lib/jsonld.py
                 if bool(re.match(r".*[:/\?#\[\]@]$", url)) or flatprefixes:
                     context_content[prefix] = url
@@ -194,12 +222,22 @@ class ContextGenerator(Generator):
                     prefix_obj = JsonObj()
                     prefix_obj["@id"] = url
                     prefix_obj["@prefix"] = True
+                    uses_prefix_flag = True
                     context_content[prefix] = prefix_obj
         if model:
             for k, v in self.context_body.items():
                 context_content[k] = v
             for k, v in self.slot_class_maps.items():
                 context_content[k] = v
+        if preferred is not None:
+            context_content = standardize_values(json.loads(as_json(context_content)), preferred)
+        if uses_prefix_flag or (model and self._uses_scoped_contexts):
+            # The context uses a JSON-LD 1.1 construct (``@prefix``, a scoped context), which a
+            # JSON-LD 1.0 processor silently ignores. ``"@version": 1.1`` makes such a processor
+            # stop instead (JSON-LD 1.1 §1.7), and a JSON-LD 1.1 processor then requires 1.1
+            # processing (JSON-LD 1.1 API §4.1.2, step 5.5). A context without such a
+            # construct stays loadable by a 1.0 processor.
+            context_content = {"@version": 1.1, **context_content}
         context["@context"] = context_content
         if output and not self.embed_context_in_frame:
             with open(output, "w", encoding="UTF-8") as outf:
@@ -227,6 +265,8 @@ class ContextGenerator(Generator):
             if root_name:
                 root_cls = self.schema.classes[root_name]
                 frame["@type"] = root_cls.class_uri or root_cls.name
+                if preferred is not None:
+                    frame["@type"] = standardize_prefix(frame["@type"], preferred)
 
             for prop, rule in self.frame_body.items():
                 frame[prop] = rule
@@ -268,6 +308,7 @@ class ContextGenerator(Generator):
         scoped_context = self._build_scoped_context(cls)
         if scoped_context:
             class_def["@context"] = scoped_context
+            self._uses_scoped_contexts = True
 
         if class_def:
             self.slot_class_maps[cn] = class_def
@@ -302,57 +343,6 @@ class ContextGenerator(Generator):
             return True, next(iter(coercions))
         return False, None
 
-    def _vocab_eligible_enum(self, enum: EnumDefinition) -> tuple[bool, str | None]:
-        """Check if an enum qualifies for ``@type: @vocab`` context generation.
-
-        An enum is eligible when:
-
-        1. Every permissible value defines a ``meaning`` IRI.
-        2. All meaning IRIs share a single namespace prefix.
-        3. Each value's ``text`` equals the local part of its ``meaning`` CURIE.
-
-        When eligible, the generated context can use ``@type: @vocab`` with a
-        scoped ``@vocab`` set to the common namespace.  This lets bare string
-        values (e.g. ``"RoadTypeMotorway"``) expand to full IRIs — a JSON-LD
-        1.1 §4.2.3 / §4.1.8 compliant approach.
-
-        Returns ``(True, namespace_str)`` or ``(False, None)``.
-        """
-        if not enum.permissible_values:
-            return False, None
-
-        prefixes: set[str] = set()
-        for pv_text, pv in enum.permissible_values.items():
-            if not pv or not pv.meaning:
-                return False, None
-
-            meaning = str(pv.meaning)
-            if ":" not in meaning:
-                return False, None
-
-            prefix, local = meaning.split(":", 1)
-            prefixes.add(prefix)
-
-            if local != pv_text:
-                self.logger.debug(
-                    "Enum %s value '%s' text does not match meaning local name '%s'; falling back to ENUM_CONTEXT.",
-                    enum.name,
-                    pv_text,
-                    local,
-                )
-                return False, None
-
-        if len(prefixes) != 1:
-            return False, None
-
-        # Resolve the single prefix to a namespace URI
-        prefix = next(iter(prefixes))
-        namespace = self.namespaces.get(prefix)
-        if not namespace:
-            return False, None
-
-        return True, str(namespace)
-
     def visit_slot(self, aliased_slot_name: str, slot: SlotDefinition) -> None:
         if self.exclude_imports and slot.name not in self._local_slots:
             return
@@ -378,23 +368,9 @@ class ContextGenerator(Generator):
                 elif has_class_range:
                     slot_def["@type"] = "@id"
                 elif slot.range in self.schema.enums:
-                    enum = self.schema.enums[slot.range]
-                    eligible, vocab_ns = self._vocab_eligible_enum(enum)
-                    if eligible:
-                        # JSON-LD 1.1 §4.2.3 + §4.1.8: scoped @vocab coercion.
-                        # Bare string values expand via @vocab; structured
-                        # {text, description, meaning} objects still work via
-                        # the SKOS mappings in the scoped context.
-                        slot_def["@type"] = "@vocab"
-                        slot_def["@context"] = {**ENUM_CONTEXT, "@vocab": vocab_ns}
-                    else:
-                        slot_def["@context"] = ENUM_CONTEXT
-                    # Add the necessary prefixes to the namespace
-                    skos = self.namespaces.prefix_for(SKOS)
-                    if not skos:
-                        self.namespaces["skos"] = SKOS
-                        skos = "skos"
-                    self.emit_prefixes.add(skos)
+                    slot_def.update(self._enum_coercion(self.schema.enums[slot.range]))
+                    self._uses_scoped_contexts = True
+                    self._emit_skos_prefix()
                 else:
                     coercion = self._type_coercion(slot.range)
                     if coercion is not None:
@@ -424,19 +400,113 @@ class ContextGenerator(Generator):
             if slot.range in self.schema.classes and slot.inlined is not None:
                 self.frame_body[key] = {"@embed": "@always" if bool(slot.inlined) else "@never"}
 
-    def _resolve_slot_type(self, range_name: str) -> str | None:
-        """Resolve a slot range to its JSON-LD @type value.
+    def _enum_coercion(self, enum: EnumDefinition) -> dict:
+        """Return the term definition entries that coerce values of the enum *enum*.
 
-        Returns the appropriate @type string for a given range name,
-        or None if the range maps to xsd:string (no @type needed).
+        When every permissible value has a ``meaning``, the entries coerce a value to
+        the meaning's IRI, the RDF term that ``rdflib_dumper`` and gen-shacl's ``sh:in``
+        use: ``@type: @vocab`` IRI-expands a string value with the vocab flag set, which
+        returns the IRI mapping of the term with that name (JSON-LD 1.1 API §5.3.2,
+        step 2, and §5.2.2, step 4), and the scoped context defines one term per value.
+        Any other enum only gets the SKOS mappings of :data:`ENUM_CONTEXT` for structured
+        ``{text, description, meaning}`` values, so its values load as literals.
+
+        The result is computed once per enum, so its warnings are logged once. A caller
+        that emits the entries emits the ``skos`` prefix with :meth:`_emit_skos_prefix`.
+        """
+        if enum.name not in self._enum_coercions:
+            self._enum_coercions[enum.name] = self._build_enum_coercion(enum)
+        return self._enum_coercions[enum.name]
+
+    def _build_enum_coercion(self, enum: EnumDefinition) -> dict:
+        """Build the entries that :meth:`_enum_coercion` returns, logging what they cannot express."""
+        values = enum.permissible_values
+        without_meaning = [text for text, pv in values.items() if not pv or not pv.meaning]
+        if not values or without_meaning:
+            if len(without_meaning) < len(values):
+                self.logger.warning(
+                    "Enum %s: values without a meaning (%s) leave the enum without @vocab coercion in the "
+                    "JSON-LD context, so its values with a meaning load as literals, unlike their IRIs in "
+                    "rdflib_dumper output and in gen-shacl sh:in.",
+                    enum.name,
+                    ", ".join(without_meaning),
+                )
+            return {"@context": ENUM_CONTEXT}
+
+        view = self.type_schemaview()
+        scoped = dict(ENUM_CONTEXT)
+        terms: dict[str, str] = {}
+        for text, pv in values.items():
+            meaning = view.expand_curie(pv.meaning)
+            if text in scoped:
+                del scoped[text]
+                self.logger.warning(
+                    "Enum %s: value '%s' replaces the '%s' key of structured enum values in the JSON-LD context.",
+                    enum.name,
+                    text,
+                    text,
+                )
+            if not text or KEYWORD_FORM.fullmatch(text):
+                # JSON-LD 1.1 API §4.2.2: an empty term is an invalid term definition and a
+                # term of the form of a keyword is ignored.
+                self.logger.warning(
+                    "Enum %s: value '%s' cannot be a JSON-LD term, so it does not load as %s.",
+                    enum.name,
+                    text,
+                    meaning,
+                )
+            elif "/" in text or ":" in text[1:-1]:
+                # JSON-LD 1.1 API §4.2.2: such a term must IRI-expand to its own IRI mapping,
+                # so the term is never needed: the value expands to its meaning without it or
+                # cannot have that meaning at all.
+                expanded = self._expand_iri(text)
+                if expanded != meaning:
+                    self.logger.warning(
+                        "Enum %s: value '%s' expands to %s through the JSON-LD context, not to its meaning %s.",
+                        enum.name,
+                        text,
+                        expanded,
+                        meaning,
+                    )
+            else:
+                terms[text] = meaning
+        return {"@type": "@vocab", "@context": {**scoped, **terms}}
+
+    def _expand_iri(self, value: str) -> str | None:
+        """IRI-expand *value* with the vocab flag, as a value under ``@type: @vocab`` is.
+
+        The expansion (JSON-LD 1.1 API §5.2.2) uses the schema's prefixes and default
+        vocabulary, which the generated context declares.
+        """
+        context = {prefix: {"@id": str(self.namespaces[prefix]), "@prefix": True} for prefix in self.emit_prefixes}
+        if "@vocab" in self.context_body:
+            context["@vocab"] = self.context_body["@vocab"]
+        return JsonLdContext(context).expand(value)
+
+    def _emit_skos_prefix(self) -> None:
+        """Emit the prefix that the SKOS mappings of an enum's scoped context use."""
+        skos = self.namespaces.prefix_for(SKOS)
+        if not skos:
+            self.namespaces["skos"] = SKOS
+            skos = "skos"
+        self.emit_prefixes.add(skos)
+
+    def _range_coercion(self, range_name: str) -> dict:
+        """Return the term definition entries that coerce values of the range *range_name*.
+
+        These are the entries :meth:`visit_slot` gives a slot with that range: ``@type``
+        for a class or a coerced type, the enum's coercion for an enum, and nothing for
+        a plain string.
         """
         if range_name in self.schema.classes:
-            return "@id"
+            return {"@type": "@id"}
         if range_name in self.schema.enums:
-            return None
+            return self._enum_coercion(self.schema.enums[range_name])
         if range_name in self.schema.types:
-            return self._type_coercion(range_name)
-        return None
+            coercion = self._type_coercion(range_name)
+            if coercion is not None:
+                return {"@type": coercion}
+        return {}
 
     def _type_coercion(self, type_name: str) -> str | None:
         """Return the JSON-LD ``@type`` coercion of values of the type *type_name*.
@@ -458,23 +528,26 @@ class ContextGenerator(Generator):
         """Build a scoped JSON-LD context for class-level slot range overrides.
 
         When a class overrides a slot's range (via attributes or slot_usage),
-        the global context entry won't have the right @type. This method
+        the global context entry won't coerce its values right. This method
         detects those overrides and returns context entries only when the
-        resolved @type actually differs from the global definition.
+        override's coercion differs from the global definition. A scoped term
+        replaces the global one (JSON-LD 1.1 §4.1.8), so it states the override's
+        coercion in full: its ``@type`` and, for an enum, the enum's scoped context.
         """
         scoped: dict = {}
 
         def _add_if_type_differs(slot_name: str, override_range: str) -> None:
-            """Add a scoped entry if the override's @type differs from the global slot's @type."""
+            """Add a scoped entry if the override's coercion differs from the global slot's."""
             global_slot = self.schema.slots[slot_name]
-            global_type = self._resolve_slot_type(global_slot.range) if global_slot.range else None
-            override_type = self._resolve_slot_type(override_range)
-            if override_type == global_type:
+            global_coercion = self._range_coercion(global_slot.range) if global_slot.range else {}
+            override_coercion = self._range_coercion(override_range)
+            if override_coercion == global_coercion:
                 return
             entry: dict = {}
             self._build_element_id(entry, global_slot.slot_uri)
-            if override_type is not None:
-                entry["@type"] = override_type
+            entry.update(override_coercion)
+            if "@context" in override_coercion:
+                self._emit_skos_prefix()
             if self.use_curies and not global_slot.identifier:
                 scoped[self._curie(global_slot)] = entry
             else:
@@ -603,6 +676,7 @@ class ContextGenerator(Generator):
     help="Use class_uri/slot_uri CURIEs as class and non-identifier slot context keys; identifier slots retain their "
     + "slot-name key and map to @id.",
 )
+@normalize_prefixes_option
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, emit_frame, embed_context_in_frame, output, **args):
     """Generate jsonld @context definition from LinkML model"""

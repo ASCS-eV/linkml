@@ -5,6 +5,7 @@
       "source": "kitchen_sink.yaml"
    },
    "@context": {
+      "@version": 1.1,
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "A": "http://example.org/activities/",
       "BFO": {
@@ -311,6 +312,14 @@
       "FamilialRelationship": {
          "@id": "FamilialRelationship",
          "@context": {
+            "type": {
+               "@id": "type",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id"
+               }
+            },
             "related_to": {
                "@id": "related_to",
                "@type": "@id"
@@ -342,7 +351,17 @@
          "@id": "ProcedureConcept"
       },
       "Relationship": {
-         "@id": "Relationship"
+         "@id": "Relationship",
+         "@context": {
+            "cordialness": {
+               "@id": "cordialness",
+               "@context": {
+                  "text": "skos:notation",
+                  "description": "skos:prefLabel",
+                  "meaning": "@id"
+               }
+            }
+         }
       },
       "SubSubClass2": {
          "@id": "SubSubClass2"

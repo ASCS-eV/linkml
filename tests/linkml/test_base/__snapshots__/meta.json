@@ -8910,6 +8910,7 @@
   "@context": [
     "https://w3id.org/linkml/meta.context.jsonld",
     {
+      "@version": 1.1,
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "IAO": {
         "@id": "http://purl.obolibrary.org/obo/IAO_",
@@ -8955,10 +8956,15 @@
         "@id": "contexts"
       },
       "predicate": {
+        "@type": "@vocab",
         "@context": {
           "text": "skos:notation",
           "description": "skos:prefLabel",
-          "meaning": "@id"
+          "meaning": "@id",
+          "EXACT_SYNONYM": "http://www.w3.org/2004/02/skos/core#exactMatch",
+          "RELATED_SYNONYM": "http://www.w3.org/2004/02/skos/core#relatedMatch",
+          "BROAD_SYNONYM": "http://www.w3.org/2004/02/skos/core#broaderMatch",
+          "NARROW_SYNONYM": "http://www.w3.org/2004/02/skos/core#narrowerMatch"
         },
         "@id": "rdf:predicate"
       },
