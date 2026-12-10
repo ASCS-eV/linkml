@@ -8,7 +8,7 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n41"
+            "@id": "_:c14n40"
          }
       ]
    },
@@ -57,15 +57,15 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#minCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
+            "@value": "0"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/slot_with_space_1"
          }
       ]
    },
@@ -76,7 +76,7 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
             "@value": "1"
@@ -84,7 +84,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/id"
+            "@id": "https://w3id.org/linkml/tests/core/name"
          }
       ]
    },
@@ -103,26 +103,20 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/slot_with_space_1"
+            "@id": "https://w3id.org/linkml/tests/core/name"
          }
       ]
    },
    {
       "@id": "_:c14n103",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "_:c14n11"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
+            "@id": "_:c14n286"
          }
       ]
    },
@@ -133,38 +127,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n105",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n11"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n299"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n106",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -178,7 +140,7 @@
       ]
    },
    {
-      "@id": "_:c14n107",
+      "@id": "_:c14n105",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -196,7 +158,7 @@
       ]
    },
    {
-      "@id": "_:c14n108",
+      "@id": "_:c14n106",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -214,51 +176,7 @@
       ]
    },
    {
-      "@id": "_:c14n109",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n86"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n11",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#oneOf": [
-         {
-            "@id": "_:c14n111"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n110",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/cordialness"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n111",
+      "@id": "_:c14n107",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@value": "human"
@@ -271,25 +189,7 @@
       ]
    },
    {
-      "@id": "_:c14n112",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "_:c14n260"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n113",
+      "@id": "_:c14n108",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -308,7 +208,7 @@
       ]
    },
    {
-      "@id": "_:c14n114",
+      "@id": "_:c14n109",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
@@ -321,12 +221,25 @@
       ],
       "http://www.w3.org/2002/07/owl#withRestrictions": [
          {
-            "@id": "_:c14n300"
+            "@id": "_:c14n287"
          }
       ]
    },
    {
-      "@id": "_:c14n115",
+      "@id": "_:c14n11",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#oneOf": [
+         {
+            "@id": "_:c14n107"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n110",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -345,7 +258,7 @@
       ]
    },
    {
-      "@id": "_:c14n116",
+      "@id": "_:c14n111",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -364,7 +277,7 @@
       ]
    },
    {
-      "@id": "_:c14n117",
+      "@id": "_:c14n112",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -382,7 +295,7 @@
       ]
    },
    {
-      "@id": "_:c14n118",
+      "@id": "_:c14n113",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -401,7 +314,7 @@
       ]
    },
    {
-      "@id": "_:c14n119",
+      "@id": "_:c14n114",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum#LIVING"
@@ -409,7 +322,89 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n166"
+            "@id": "_:c14n159"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n115",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationship"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_familial_relationships"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n116",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_birth_event"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n117",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/KitchenStatus#CLEAN"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n118",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/name"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n119",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#intersectionOf": [
+         {
+            "@id": "_:c14n276"
          }
       ]
    },
@@ -438,106 +433,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationship"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_familial_relationships"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n121",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n122",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_birth_event"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n123",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/KitchenStatus#CLEAN"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n124",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n125",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#intersectionOf": [
-         {
-            "@id": "_:c14n275"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n126",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -551,7 +446,7 @@
       ]
    },
    {
-      "@id": "_:c14n127",
+      "@id": "_:c14n121",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -559,7 +454,7 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "_:c14n258"
+            "@id": "_:c14n251"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
@@ -569,7 +464,7 @@
       ]
    },
    {
-      "@id": "_:c14n128",
+      "@id": "_:c14n122",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -588,7 +483,7 @@
       ]
    },
    {
-      "@id": "_:c14n129",
+      "@id": "_:c14n123",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -607,20 +502,7 @@
       ]
    },
    {
-      "@id": "_:c14n13",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#EpsilonSequenceIdentifier05_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n220"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n130",
+      "@id": "_:c14n124",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -639,7 +521,7 @@
       ]
    },
    {
-      "@id": "_:c14n131",
+      "@id": "_:c14n125",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -657,7 +539,7 @@
       ]
    },
    {
-      "@id": "_:c14n132",
+      "@id": "_:c14n126",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -675,7 +557,7 @@
       ]
    },
    {
-      "@id": "_:c14n133",
+      "@id": "_:c14n127",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -694,7 +576,7 @@
       ]
    },
    {
-      "@id": "_:c14n134",
+      "@id": "_:c14n128",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -713,7 +595,7 @@
       ]
    },
    {
-      "@id": "_:c14n135",
+      "@id": "_:c14n129",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -732,7 +614,20 @@
       ]
    },
    {
-      "@id": "_:c14n136",
+      "@id": "_:c14n13",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#EpsilonSequenceIdentifier05_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n213"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n130",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/DiagnosisType"
@@ -740,12 +635,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n294"
+            "@id": "_:c14n137"
          }
       ]
    },
    {
-      "@id": "_:c14n137",
+      "@id": "_:c14n131",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -764,7 +659,7 @@
       ]
    },
    {
-      "@id": "_:c14n138",
+      "@id": "_:c14n132",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -783,7 +678,7 @@
       ]
    },
    {
-      "@id": "_:c14n139",
+      "@id": "_:c14n133",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -798,6 +693,112 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/stomach_count"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n134",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n135",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n136",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/stomach_count"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n137",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/EmploymentEventType"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n138",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n139",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/Agent"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
          }
       ]
    },
@@ -834,7 +835,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/test_attribute"
          }
       ]
    },
@@ -845,15 +846,14 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
+            "@id": "https://w3id.org/linkml/tests/core/Activity"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/activities"
          }
       ]
    },
@@ -864,15 +864,14 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/stomach_count"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/related_to"
          }
       ]
    },
@@ -897,19 +896,14 @@
    },
    {
       "@id": "_:c14n144",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Organization"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/Agent"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
@@ -927,7 +921,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/test_attribute"
+            "@id": "https://w3id.org/linkml/tests/core/id"
          }
       ]
    },
@@ -935,40 +929,17 @@
       "@id": "_:c14n146",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/Activity"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/activities"
+            "@id": "_:c14n45"
          }
       ]
    },
    {
       "@id": "_:c14n147",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/related_to"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n148",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -982,20 +953,44 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/id"
+            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n148",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
          }
       ]
    },
    {
       "@id": "_:c14n149",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Organization"
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/street"
          }
       ]
    },
@@ -1020,93 +1015,6 @@
    },
    {
       "@id": "_:c14n150",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n151",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#unionOf": [
-         {
-            "@id": "_:c14n46"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n152",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n153",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n154",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/street"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n155",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum#UNKNOWN"
@@ -1119,7 +1027,7 @@
       ]
    },
    {
-      "@id": "_:c14n156",
+      "@id": "_:c14n151",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1138,7 +1046,7 @@
       ]
    },
    {
-      "@id": "_:c14n157",
+      "@id": "_:c14n152",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1157,7 +1065,7 @@
       ]
    },
    {
-      "@id": "_:c14n158",
+      "@id": "_:c14n153",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1176,7 +1084,64 @@
       ]
    },
    {
-      "@id": "_:c14n159",
+      "@id": "_:c14n154",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/description"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n155",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n156",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n157",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1184,12 +1149,44 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "_:c14n261"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Address"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute4"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/addresses"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n158",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n159",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum#DEAD"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n150"
          }
       ]
    },
@@ -1219,131 +1216,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/description"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n161",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/cordialness"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n162",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n163",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n164",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Address"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/addresses"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n165",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n166",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum#DEAD"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n155"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n167",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
@@ -1356,7 +1228,7 @@
       ]
    },
    {
-      "@id": "_:c14n168",
+      "@id": "_:c14n161",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1374,7 +1246,7 @@
       ]
    },
    {
-      "@id": "_:c14n169",
+      "@id": "_:c14n162",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1388,6 +1260,129 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/core/used"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n163",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#hateful"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n207"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n164",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n165",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/AnyObject"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n166",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n167",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/activities"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n168",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Place"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n169",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
          }
       ]
    },
@@ -1412,129 +1407,6 @@
    },
    {
       "@id": "_:c14n170",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#hateful"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n214"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n171",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n172",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/AnyObject"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n173",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n174",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/activities"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n175",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Place"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n176",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n177",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1553,7 +1425,7 @@
       ]
    },
    {
-      "@id": "_:c14n178",
+      "@id": "_:c14n171",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1561,7 +1433,7 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "_:c14n151"
+            "@id": "_:c14n146"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
@@ -1571,7 +1443,7 @@
       ]
    },
    {
-      "@id": "_:c14n179",
+      "@id": "_:c14n172",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1586,6 +1458,127 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n173",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute1"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n174",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/street"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n175",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute5"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n176",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n177",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@value": "foo"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n178",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#ThetaSequenceIdentifier08_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n188"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n179",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_current"
          }
       ]
    },
@@ -1623,133 +1616,12 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute1"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n181",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/street"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n182",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute5"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n183",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n184",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@value": "foo"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n185",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#ThetaSequenceIdentifier08_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n195"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n186",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_current"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n187",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_familial_relationships"
          }
       ]
    },
    {
-      "@id": "_:c14n188",
+      "@id": "_:c14n181",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1768,7 +1640,7 @@
       ]
    },
    {
-      "@id": "_:c14n189",
+      "@id": "_:c14n182",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#KappaSequenceIdentifier10_LongPatternLongPatternLongPattern"
@@ -1776,7 +1648,128 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n32"
+            "@id": "_:c14n31"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n183",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#PiSequenceIdentifier16_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n191"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n184",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n185",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n186",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/related_to"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n187",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n188",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#IotaSequenceIdentifier09_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n182"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n189",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/ended_at_time"
          }
       ]
    },
@@ -1801,127 +1794,6 @@
    },
    {
       "@id": "_:c14n190",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#PiSequenceIdentifier16_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n198"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n191",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n192",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n193",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/related_to"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n194",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n195",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#IotaSequenceIdentifier09_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n189"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n196",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/ended_at_time"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n197",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1940,7 +1812,7 @@
       ]
    },
    {
-      "@id": "_:c14n198",
+      "@id": "_:c14n191",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#RhoSequenceIdentifier17_LongPatternLongPatternLongPattern"
@@ -1953,7 +1825,7 @@
       ]
    },
    {
-      "@id": "_:c14n199",
+      "@id": "_:c14n192",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -1967,6 +1839,137 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n193",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#date"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n194",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/ended_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n195",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n196",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n197",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute3"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n198",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/AnyObject"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n199",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/procedure"
          }
       ]
    },
@@ -2003,6 +2006,14 @@
    },
    {
       "@id": "_:c14n200",
+      "http://www.w3.org/2001/XMLSchema#pattern": [
+         {
+            "@value": "[^\\s\\p{Z}]+ [^\\s\\p{Z}]+"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n201",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2020,40 +2031,15 @@
       ]
    },
    {
-      "@id": "_:c14n201",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/ended_at_time"
-         }
-      ]
-   },
-   {
       "@id": "_:c14n202",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#EtaSequenceIdentifier07_LongPatternLongPatternLongPattern"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
+            "@id": "_:c14n178"
          }
       ]
    },
@@ -2064,15 +2050,15 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
+            "@value": "1"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/long_id"
          }
       ]
    },
@@ -2083,33 +2069,24 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#minCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute3"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n205",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/AnyObject"
+            "@value": "0"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n205",
+      "http://www.w3.org/2001/XMLSchema#maxInclusive": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
          }
       ]
    },
@@ -2120,23 +2097,27 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/procedure"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_living"
          }
       ]
    },
    {
       "@id": "_:c14n207",
-      "http://www.w3.org/2001/XMLSchema#pattern": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@value": "[^\\s\\p{Z}]+ [^\\s\\p{Z}]+"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#indifferent"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
@@ -2149,25 +2130,31 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "http://www.w3.org/2001/XMLSchema#date"
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/aliases"
          }
       ]
    },
    {
       "@id": "_:c14n209",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#EtaSequenceIdentifier07_LongPatternLongPatternLongPattern"
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
-            "@id": "_:c14n185"
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/diagnosis"
          }
       ]
    },
@@ -2197,121 +2184,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/long_id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n211",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/metadata"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n212",
-      "http://www.w3.org/2001/XMLSchema#maxInclusive": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n213",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LifeStatusEnum"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_living"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n214",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#indifferent"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n215",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#string"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/aliases"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n216",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/diagnosis"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n217",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#minCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -2325,7 +2197,7 @@
       ]
    },
    {
-      "@id": "_:c14n218",
+      "@id": "_:c14n211",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2343,7 +2215,7 @@
       ]
    },
    {
-      "@id": "_:c14n219",
+      "@id": "_:c14n212",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2362,25 +2234,7 @@
       ]
    },
    {
-      "@id": "_:c14n22",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "_:c14n263"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute2"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n220",
+      "@id": "_:c14n213",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#ZetaSequenceIdentifier06_LongPatternLongPatternLongPattern"
@@ -2388,12 +2242,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n209"
+            "@id": "_:c14n202"
          }
       ]
    },
    {
-      "@id": "_:c14n221",
+      "@id": "_:c14n214",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2411,7 +2265,7 @@
       ]
    },
    {
-      "@id": "_:c14n222",
+      "@id": "_:c14n215",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2429,7 +2283,7 @@
       ]
    },
    {
-      "@id": "_:c14n223",
+      "@id": "_:c14n216",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType#CHILD_OF"
@@ -2442,7 +2296,7 @@
       ]
    },
    {
-      "@id": "_:c14n224",
+      "@id": "_:c14n217",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2460,7 +2314,7 @@
       ]
    },
    {
-      "@id": "_:c14n225",
+      "@id": "_:c14n218",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2479,7 +2333,7 @@
       ]
    },
    {
-      "@id": "_:c14n226",
+      "@id": "_:c14n219",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2497,7 +2351,25 @@
       ]
    },
    {
-      "@id": "_:c14n227",
+      "@id": "_:c14n22",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "_:c14n252"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute2"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n220",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2515,7 +2387,7 @@
       ]
    },
    {
-      "@id": "_:c14n228",
+      "@id": "_:c14n221",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2534,7 +2406,7 @@
       ]
    },
    {
-      "@id": "_:c14n229",
+      "@id": "_:c14n222",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2548,6 +2420,125 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/slot_with_space_1"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n223",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "_:c14n250"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute6"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n224",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n225",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n226",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#AlphaSequenceIdentifier01_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n228"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n227",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n228",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#BetaSequenceIdentifier02_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n85"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n229",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/age_in_years"
          }
       ]
    },
@@ -2577,14 +2568,15 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
-            "@id": "_:c14n259"
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute6"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/species_name"
          }
       ]
    },
@@ -2595,14 +2587,15 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/related_to"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute1"
          }
       ]
    },
@@ -2613,7 +2606,26 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n233",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
             "@value": "1"
@@ -2626,7 +2638,7 @@
       ]
    },
    {
-      "@id": "_:c14n233",
+      "@id": "_:c14n234",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2634,25 +2646,12 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
+            "@id": "_:c14n109"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/ceo"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n234",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#AlphaSequenceIdentifier01_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n236"
+            "@id": "https://w3id.org/linkml/tests/core/name"
          }
       ]
    },
@@ -2663,6 +2662,24 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#boolean"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_current"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n236",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
       "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -2671,20 +2688,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/city"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n236",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#BetaSequenceIdentifier02_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n87"
+            "@id": "https://w3id.org/linkml/tests/core/used"
          }
       ]
    },
@@ -2695,25 +2699,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/age_in_years"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n238",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -2722,7 +2707,20 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/species_name"
+            "@id": "https://w3id.org/linkml/tests/core/name"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n238",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://example.org/bizcodes/001"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n0"
          }
       ]
    },
@@ -2741,7 +2739,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute1"
+            "@id": "https://w3id.org/linkml/tests/core/name"
          }
       ]
    },
@@ -2771,150 +2769,6 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n241",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/id"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n242",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "_:c14n114"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n243",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#boolean"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_current"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n244",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/used"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n245",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n246",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://example.org/bizcodes/001"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n0"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n247",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/name"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n248",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
       "http://www.w3.org/2002/07/owl#minCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
@@ -2928,7 +2782,7 @@
       ]
    },
    {
-      "@id": "_:c14n249",
+      "@id": "_:c14n241",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -2942,6 +2796,144 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/core/name"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n242",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "_:c14n258"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/stomach_count"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n243",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n244",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_medical_history"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n245",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#heartfelt"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n163"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n246",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n144"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n247",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/companies"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n248",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n249",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CodeSystem"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_code_system"
          }
       ]
    },
@@ -2967,17 +2959,12 @@
       "@id": "_:c14n250",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/2002/07/owl#oneOf": [
          {
-            "@id": "_:c14n268"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/stomach_count"
+            "@id": "_:c14n32"
          }
       ]
    },
@@ -2985,119 +2972,85 @@
       "@id": "_:c14n251",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#oneOf": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/was_associated_with"
+            "@id": "_:c14n177"
          }
       ]
    },
    {
       "@id": "_:c14n252",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_medical_history"
+            "@id": "_:c14n246"
          }
       ]
    },
    {
       "@id": "_:c14n253",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum#heartfelt"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n170"
+            "@id": "_:c14n130"
          }
       ]
    },
    {
       "@id": "_:c14n254",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+      "http://www.w3.org/2002/07/owl#onDatatype": [
          {
-            "@id": "_:c14n149"
+            "@id": "http://www.w3.org/2001/XMLSchema#integer"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#withRestrictions": [
+         {
+            "@id": "_:c14n255"
          }
       ]
    },
    {
       "@id": "_:c14n255",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "_:c14n82"
          }
       ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/companies"
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
    {
       "@id": "_:c14n256",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "_:c14n254"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/core/started_at_time"
+            "@id": "_:c14n259"
          }
       ]
    },
    {
       "@id": "_:c14n257",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+            "@id": "http://www.w3.org/2001/XMLSchema#integer"
          }
       ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CodeSystem"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_code_system"
+            "@id": "_:c14n256"
          }
       ]
    },
@@ -3108,22 +3061,22 @@
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/2002/07/owl#oneOf": [
+      "http://www.w3.org/2002/07/owl#intersectionOf": [
          {
-            "@id": "_:c14n184"
+            "@id": "_:c14n257"
          }
       ]
    },
    {
       "@id": "_:c14n259",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+            "@id": "_:c14n260"
          }
       ],
-      "http://www.w3.org/2002/07/owl#oneOf": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n33"
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
@@ -3148,38 +3101,6 @@
    },
    {
       "@id": "_:c14n260",
-      "http://www.w3.org/2002/07/owl#unionOf": [
-         {
-            "@id": "_:c14n31"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n261",
-      "http://www.w3.org/2002/07/owl#unionOf": [
-         {
-            "@id": "_:c14n109"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n262",
-      "http://www.w3.org/2002/07/owl#unionOf": [
-         {
-            "@id": "_:c14n136"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n263",
-      "http://www.w3.org/2002/07/owl#unionOf": [
-         {
-            "@id": "_:c14n254"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n264",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
@@ -3192,12 +3113,43 @@
       ],
       "http://www.w3.org/2002/07/owl#withRestrictions": [
          {
-            "@id": "_:c14n271"
+            "@id": "_:c14n261"
          }
       ]
    },
    {
-      "@id": "_:c14n265",
+      "@id": "_:c14n261",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "_:c14n205"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n262",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onDatatype": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#integer"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#withRestrictions": [
+         {
+            "@id": "_:c14n263"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n263",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "_:c14n264"
@@ -3210,10 +3162,32 @@
       ]
    },
    {
+      "@id": "_:c14n264",
+      "http://www.w3.org/2001/XMLSchema#minInclusive": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n265",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "_:c14n262"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n268"
+         }
+      ]
+   },
+   {
       "@id": "_:c14n266",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "_:c14n269"
+            "@id": "http://www.w3.org/2001/XMLSchema#integer"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3224,19 +3198,6 @@
    },
    {
       "@id": "_:c14n267",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n266"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n268",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
@@ -3244,7 +3205,20 @@
       ],
       "http://www.w3.org/2002/07/owl#intersectionOf": [
          {
-            "@id": "_:c14n267"
+            "@id": "_:c14n266"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n268",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "_:c14n269"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
@@ -3289,7 +3263,7 @@
       "@id": "_:c14n270",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "_:c14n83"
+            "@id": "_:c14n271"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3300,14 +3274,10 @@
    },
    {
       "@id": "_:c14n271",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/2001/XMLSchema#maxInclusive": [
          {
-            "@id": "_:c14n212"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "999"
          }
       ]
    },
@@ -3325,7 +3295,7 @@
       ],
       "http://www.w3.org/2002/07/owl#withRestrictions": [
          {
-            "@id": "_:c14n279"
+            "@id": "_:c14n273"
          }
       ]
    },
@@ -3333,7 +3303,7 @@
       "@id": "_:c14n273",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "_:c14n272"
+            "@id": "_:c14n274"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3344,14 +3314,10 @@
    },
    {
       "@id": "_:c14n274",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/2001/XMLSchema#minInclusive": [
          {
-            "@id": "_:c14n276"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n273"
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
          }
       ]
    },
@@ -3359,30 +3325,25 @@
       "@id": "_:c14n275",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
+            "@id": "_:c14n272"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n274"
+            "@id": "_:c14n277"
          }
       ]
    },
    {
       "@id": "_:c14n276",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onDatatype": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "http://www.w3.org/2001/XMLSchema#integer"
          }
       ],
-      "http://www.w3.org/2002/07/owl#withRestrictions": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n277"
+            "@id": "_:c14n275"
          }
       ]
    },
@@ -3401,10 +3362,19 @@
    },
    {
       "@id": "_:c14n278",
-      "http://www.w3.org/2001/XMLSchema#minInclusive": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onDatatype": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#integer"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#withRestrictions": [
+         {
+            "@id": "_:c14n279"
          }
       ]
    },
@@ -3456,22 +3426,25 @@
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
          }
       ],
-      "http://www.w3.org/2002/07/owl#onDatatype": [
+      "http://www.w3.org/2002/07/owl#intersectionOf": [
          {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#withRestrictions": [
-         {
-            "@id": "_:c14n282"
+            "@id": "_:c14n103"
          }
       ]
    },
    {
       "@id": "_:c14n282",
+      "http://www.w3.org/2001/XMLSchema#pattern": [
+         {
+            "@value": "[A-Z]+[a-z]+(-[A-Z]+[a-z]+)?\\\\(.|\\r)[A-Z]+(-[0-9]{4})?"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n283",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "_:c14n283"
+            "@id": "_:c14n282"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3481,24 +3454,10 @@
       ]
    },
    {
-      "@id": "_:c14n283",
-      "http://www.w3.org/2001/XMLSchema#minInclusive": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ]
-   },
-   {
       "@id": "_:c14n284",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      "http://www.w3.org/2001/XMLSchema#pattern": [
          {
-            "@id": "_:c14n281"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n287"
+            "@value": "[A-Z]+[a-z]+(-[A-Z]+[a-z]+)?\\\\(.|\\r)[A-Z]+(-[0-9]{4})?"
          }
       ]
    },
@@ -3506,33 +3465,7 @@
       "@id": "_:c14n285",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
             "@id": "_:c14n284"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n286",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#intersectionOf": [
-         {
-            "@id": "_:c14n285"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n287",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n288"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3542,28 +3475,23 @@
       ]
    },
    {
-      "@id": "_:c14n288",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+      "@id": "_:c14n286",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+            "@id": "_:c14n33"
          }
       ],
-      "http://www.w3.org/2002/07/owl#onDatatype": [
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "http://www.w3.org/2001/XMLSchema#integer"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#withRestrictions": [
-         {
-            "@id": "_:c14n289"
+            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
    {
-      "@id": "_:c14n289",
+      "@id": "_:c14n287",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "_:c14n290"
+            "@id": "_:c14n200"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
@@ -3587,122 +3515,6 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n290",
-      "http://www.w3.org/2001/XMLSchema#maxInclusive": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "999"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n291",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#intersectionOf": [
-         {
-            "@id": "_:c14n105"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n292",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/EmploymentEventType"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n293",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/EmploymentEventType"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n294",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/EmploymentEventType"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n295",
-      "http://www.w3.org/2001/XMLSchema#pattern": [
-         {
-            "@value": "[A-Z]+[a-z]+(-[A-Z]+[a-z]+)?\\\\(.|\\r)[A-Z]+(-[0-9]{4})?"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n296",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n295"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n297",
-      "http://www.w3.org/2001/XMLSchema#pattern": [
-         {
-            "@value": "[A-Z]+[a-z]+(-[A-Z]+[a-z]+)?\\\\(.|\\r)[A-Z]+(-[0-9]{4})?"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n298",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n297"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n299",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n34"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
          }
       ]
    },
@@ -3745,33 +3557,7 @@
       ]
    },
    {
-      "@id": "_:c14n300",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "_:c14n207"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
-         }
-      ]
-   },
-   {
       "@id": "_:c14n31",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/CordialnessEnum"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n293"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n32",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#LambdaSequenceIdentifier11_LongPatternLongPatternLongPattern"
@@ -3779,12 +3565,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n91"
+            "@id": "_:c14n89"
          }
       ]
    },
    {
-      "@id": "_:c14n33",
+      "@id": "_:c14n32",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@value": "foo"
@@ -3792,12 +3578,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n94"
+            "@id": "_:c14n92"
          }
       ]
    },
    {
-      "@id": "_:c14n34",
+      "@id": "_:c14n33",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
@@ -3810,12 +3596,12 @@
       ],
       "http://www.w3.org/2002/07/owl#withRestrictions": [
          {
-            "@id": "_:c14n298"
+            "@id": "_:c14n285"
          }
       ]
    },
    {
-      "@id": "_:c14n35",
+      "@id": "_:c14n34",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3833,7 +3619,7 @@
       ]
    },
    {
-      "@id": "_:c14n36",
+      "@id": "_:c14n35",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3852,7 +3638,7 @@
       ]
    },
    {
-      "@id": "_:c14n37",
+      "@id": "_:c14n36",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3870,7 +3656,7 @@
       ]
    },
    {
-      "@id": "_:c14n38",
+      "@id": "_:c14n37",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3889,7 +3675,7 @@
       ]
    },
    {
-      "@id": "_:c14n39",
+      "@id": "_:c14n38",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3904,6 +3690,19 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/age_in_years"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n39",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType#PARENT_OF"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n216"
          }
       ]
    },
@@ -3930,30 +3729,17 @@
       "@id": "_:c14n40",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType#PARENT_OF"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n223"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n41",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
             "@id": "https://example.org/bizcodes/003"
          }
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n81"
+            "@id": "_:c14n80"
          }
       ]
    },
    {
-      "@id": "_:c14n42",
+      "@id": "_:c14n41",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3972,7 +3758,7 @@
       ]
    },
    {
-      "@id": "_:c14n43",
+      "@id": "_:c14n42",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -3991,7 +3777,7 @@
       ]
    },
    {
-      "@id": "_:c14n44",
+      "@id": "_:c14n43",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4010,7 +3796,7 @@
       ]
    },
    {
-      "@id": "_:c14n45",
+      "@id": "_:c14n44",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4029,7 +3815,7 @@
       ]
    },
    {
-      "@id": "_:c14n46",
+      "@id": "_:c14n45",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "http://www.w3.org/2001/XMLSchema#string"
@@ -4037,12 +3823,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n50"
+            "@id": "_:c14n49"
          }
       ]
    },
    {
-      "@id": "_:c14n47",
+      "@id": "_:c14n46",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#OmicronSequenceIdentifier15_LongPatternLongPatternLongPattern"
@@ -4050,12 +3836,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n190"
+            "@id": "_:c14n183"
          }
       ]
    },
    {
-      "@id": "_:c14n48",
+      "@id": "_:c14n47",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4074,7 +3860,7 @@
       ]
    },
    {
-      "@id": "_:c14n49",
+      "@id": "_:c14n48",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4092,25 +3878,7 @@
       ]
    },
    {
-      "@id": "_:c14n5",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#allValuesFrom": [
-         {
-            "@id": "_:c14n286"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/age_in_years"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n50",
+      "@id": "_:c14n49",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "http://www.w3.org/2001/XMLSchema#integer"
@@ -4123,7 +3891,25 @@
       ]
    },
    {
-      "@id": "_:c14n51",
+      "@id": "_:c14n5",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#allValuesFrom": [
+         {
+            "@id": "_:c14n267"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/age_in_years"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n50",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#DeltaSequenceIdentifier04_LongPatternLongPatternLongPattern"
@@ -4136,7 +3922,7 @@
       ]
    },
    {
-      "@id": "_:c14n52",
+      "@id": "_:c14n51",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4154,7 +3940,7 @@
       ]
    },
    {
-      "@id": "_:c14n53",
+      "@id": "_:c14n52",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4173,7 +3959,7 @@
       ]
    },
    {
-      "@id": "_:c14n54",
+      "@id": "_:c14n53",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4191,7 +3977,7 @@
       ]
    },
    {
-      "@id": "_:c14n55",
+      "@id": "_:c14n54",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4209,7 +3995,7 @@
       ]
    },
    {
-      "@id": "_:c14n56",
+      "@id": "_:c14n55",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4227,7 +4013,7 @@
       ]
    },
    {
-      "@id": "_:c14n57",
+      "@id": "_:c14n56",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4246,7 +4032,7 @@
       ]
    },
    {
-      "@id": "_:c14n58",
+      "@id": "_:c14n57",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4265,7 +4051,7 @@
       ]
    },
    {
-      "@id": "_:c14n59",
+      "@id": "_:c14n58",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4280,6 +4066,25 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute5"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n59",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
          }
       ]
    },
@@ -4308,15 +4113,15 @@
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
+      "http://www.w3.org/2002/07/owl#minCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
+            "@value": "0"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/id"
+            "@id": "https://w3id.org/linkml/tests/core/was_informed_by"
          }
       ]
    },
@@ -4335,31 +4140,12 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/was_informed_by"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n62",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/cordialness"
          }
       ]
    },
    {
-      "@id": "_:c14n63",
+      "@id": "_:c14n62",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4377,7 +4163,7 @@
       ]
    },
    {
-      "@id": "_:c14n64",
+      "@id": "_:c14n63",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4396,7 +4182,7 @@
       ]
    },
    {
-      "@id": "_:c14n65",
+      "@id": "_:c14n64",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4414,7 +4200,7 @@
       ]
    },
    {
-      "@id": "_:c14n66",
+      "@id": "_:c14n65",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4433,7 +4219,7 @@
       ]
    },
    {
-      "@id": "_:c14n67",
+      "@id": "_:c14n66",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4452,7 +4238,7 @@
       ]
    },
    {
-      "@id": "_:c14n68",
+      "@id": "_:c14n67",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4460,7 +4246,7 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "_:c14n291"
+            "@id": "_:c14n281"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
@@ -4470,7 +4256,7 @@
       ]
    },
    {
-      "@id": "_:c14n69",
+      "@id": "_:c14n68",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4489,20 +4275,7 @@
       ]
    },
    {
-      "@id": "_:c14n7",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/KitchenStatus#DIRTY"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n123"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n70",
+      "@id": "_:c14n69",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4520,7 +4293,20 @@
       ]
    },
    {
-      "@id": "_:c14n71",
+      "@id": "_:c14n7",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/KitchenStatus#DIRTY"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n117"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n70",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4539,7 +4325,7 @@
       ]
    },
    {
-      "@id": "_:c14n72",
+      "@id": "_:c14n71",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
@@ -4552,12 +4338,12 @@
       ],
       "http://www.w3.org/2002/07/owl#withRestrictions": [
          {
-            "@id": "_:c14n296"
+            "@id": "_:c14n283"
          }
       ]
    },
    {
-      "@id": "_:c14n73",
+      "@id": "_:c14n72",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4576,13 +4362,32 @@
       ]
    },
    {
-      "@id": "_:c14n74",
+      "@id": "_:c14n73",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
          }
       ],
       "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n74",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
             "@value": "1"
@@ -4609,7 +4414,7 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/core/id"
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
          }
       ]
    },
@@ -4628,31 +4433,12 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/in_location"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n77",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#maxCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "1"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/has_birth_event"
          }
       ]
    },
    {
-      "@id": "_:c14n78",
+      "@id": "_:c14n77",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4671,7 +4457,7 @@
       ]
    },
    {
-      "@id": "_:c14n79",
+      "@id": "_:c14n78",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4690,20 +4476,7 @@
       ]
    },
    {
-      "@id": "_:c14n8",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#XiSequenceIdentifier14_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n47"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n80",
+      "@id": "_:c14n79",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4721,7 +4494,20 @@
       ]
    },
    {
-      "@id": "_:c14n81",
+      "@id": "_:c14n8",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#XiSequenceIdentifier14_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n46"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n80",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://example.org/bizcodes/004"
@@ -4734,7 +4520,7 @@
       ]
    },
    {
-      "@id": "_:c14n82",
+      "@id": "_:c14n81",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4753,11 +4539,30 @@
       ]
    },
    {
-      "@id": "_:c14n83",
+      "@id": "_:c14n82",
       "http://www.w3.org/2001/XMLSchema#minInclusive": [
          {
             "@type": "http://www.w3.org/2001/XMLSchema#integer",
             "@value": "1"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n83",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "0"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute6"
          }
       ]
    },
@@ -4776,44 +4581,12 @@
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute6"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n85",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2002/07/owl#Restriction"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#minCardinality": [
-         {
-            "@type": "http://www.w3.org/2001/XMLSchema#integer",
-            "@value": "0"
-         }
-      ],
-      "http://www.w3.org/2002/07/owl#onProperty": [
-         {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/is_living"
          }
       ]
    },
    {
-      "@id": "_:c14n86",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/Person"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n292"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n87",
+      "@id": "_:c14n85",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#GammaSequenceIdentifier03_LongPatternLongPatternLongPattern"
@@ -4821,12 +4594,12 @@
       ],
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
          {
-            "@id": "_:c14n51"
+            "@id": "_:c14n50"
          }
       ]
    },
    {
-      "@id": "_:c14n88",
+      "@id": "_:c14n86",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4844,7 +4617,7 @@
       ]
    },
    {
-      "@id": "_:c14n89",
+      "@id": "_:c14n87",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4859,6 +4632,32 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/altitude"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n88",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType#SIBLING_OF"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n39"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n89",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#MuSequenceIdentifier12_LongPatternLongPatternLongPattern"
+         }
+      ],
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+         {
+            "@id": "_:c14n2"
          }
       ]
    },
@@ -4883,32 +4682,6 @@
    },
    {
       "@id": "_:c14n90",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/FamilialRelationshipType#SIBLING_OF"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n40"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n91",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
-         {
-            "@id": "https://w3id.org/linkml/tests/kitchen_sink/LongEnum#MuSequenceIdentifier12_LongPatternLongPatternLongPattern"
-         }
-      ],
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
-         {
-            "@id": "_:c14n2"
-         }
-      ]
-   },
-   {
-      "@id": "_:c14n92",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4927,7 +4700,7 @@
       ]
    },
    {
-      "@id": "_:c14n93",
+      "@id": "_:c14n91",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4945,7 +4718,7 @@
       ]
    },
    {
-      "@id": "_:c14n94",
+      "@id": "_:c14n92",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
          {
             "@value": "bar"
@@ -4958,7 +4731,7 @@
       ]
    },
    {
-      "@id": "_:c14n95",
+      "@id": "_:c14n93",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4966,7 +4739,7 @@
       ],
       "http://www.w3.org/2002/07/owl#allValuesFrom": [
          {
-            "@id": "_:c14n262"
+            "@id": "_:c14n253"
          }
       ],
       "http://www.w3.org/2002/07/owl#onProperty": [
@@ -4976,7 +4749,7 @@
       ]
    },
    {
-      "@id": "_:c14n96",
+      "@id": "_:c14n94",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -4995,7 +4768,7 @@
       ]
    },
    {
-      "@id": "_:c14n97",
+      "@id": "_:c14n95",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -5014,7 +4787,7 @@
       ]
    },
    {
-      "@id": "_:c14n98",
+      "@id": "_:c14n96",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -5033,7 +4806,7 @@
       ]
    },
    {
-      "@id": "_:c14n99",
+      "@id": "_:c14n97",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
             "@id": "http://www.w3.org/2002/07/owl#Restriction"
@@ -5048,6 +4821,44 @@
       "http://www.w3.org/2002/07/owl#onProperty": [
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/employed_at"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n98",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#maxCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/kitchen_sink/type"
+         }
+      ]
+   },
+   {
+      "@id": "_:c14n99",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2002/07/owl#Restriction"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#minCardinality": [
+         {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#onProperty": [
+         {
+            "@id": "https://w3id.org/linkml/tests/core/id"
          }
       ]
    },
@@ -5253,67 +5064,67 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n101"
+            "@id": "_:c14n112"
          },
          {
-            "@id": "_:c14n117"
+            "@id": "_:c14n124"
          },
          {
-            "@id": "_:c14n130"
+            "@id": "_:c14n139"
          },
          {
-            "@id": "_:c14n144"
+            "@id": "_:c14n145"
          },
          {
-            "@id": "_:c14n150"
+            "@id": "_:c14n148"
          },
          {
-            "@id": "_:c14n153"
+            "@id": "_:c14n154"
          },
          {
-            "@id": "_:c14n160"
+            "@id": "_:c14n162"
          },
          {
-            "@id": "_:c14n169"
+            "@id": "_:c14n181"
          },
          {
-            "@id": "_:c14n188"
+            "@id": "_:c14n190"
          },
          {
-            "@id": "_:c14n197"
+            "@id": "_:c14n194"
          },
          {
             "@id": "_:c14n201"
          },
          {
-            "@id": "_:c14n208"
+            "@id": "_:c14n214"
          },
          {
-            "@id": "_:c14n221"
+            "@id": "_:c14n233"
          },
          {
-            "@id": "_:c14n241"
+            "@id": "_:c14n236"
          },
          {
-            "@id": "_:c14n244"
+            "@id": "_:c14n243"
          },
          {
-            "@id": "_:c14n251"
+            "@id": "_:c14n248"
          },
          {
-            "@id": "_:c14n256"
-         },
-         {
-            "@id": "_:c14n57"
+            "@id": "_:c14n56"
          },
          {
             "@id": "_:c14n6"
          },
          {
-            "@id": "_:c14n61"
+            "@id": "_:c14n60"
          },
          {
-            "@id": "_:c14n66"
+            "@id": "_:c14n65"
+         },
+         {
+            "@id": "_:c14n99"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5346,31 +5157,31 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n113"
+            "@id": "_:c14n108"
          },
          {
-            "@id": "_:c14n143"
+            "@id": "_:c14n138"
+         },
+         {
+            "@id": "_:c14n151"
          },
          {
             "@id": "_:c14n156"
          },
          {
-            "@id": "_:c14n163"
-         },
-         {
             "@id": "_:c14n18"
          },
          {
-            "@id": "_:c14n44"
+            "@id": "_:c14n43"
          },
          {
-            "@id": "_:c14n49"
+            "@id": "_:c14n48"
          },
          {
-            "@id": "_:c14n65"
+            "@id": "_:c14n64"
          },
          {
-            "@id": "_:c14n80"
+            "@id": "_:c14n79"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5704,31 +5515,31 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n131"
+            "@id": "_:c14n125"
          },
          {
-            "@id": "_:c14n154"
+            "@id": "_:c14n149"
          },
          {
-            "@id": "_:c14n173"
+            "@id": "_:c14n166"
          },
          {
-            "@id": "_:c14n181"
+            "@id": "_:c14n174"
          },
          {
-            "@id": "_:c14n191"
+            "@id": "_:c14n184"
          },
          {
-            "@id": "_:c14n235"
+            "@id": "_:c14n227"
          },
          {
-            "@id": "_:c14n248"
+            "@id": "_:c14n240"
          },
          {
-            "@id": "_:c14n67"
+            "@id": "_:c14n66"
          },
          {
-            "@id": "_:c14n89"
+            "@id": "_:c14n87"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5785,7 +5596,7 @@
             "@id": "_:c14n27"
          },
          {
-            "@id": "_:c14n92"
+            "@id": "_:c14n90"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5808,13 +5619,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n204"
+            "@id": "_:c14n197"
          },
          {
-            "@id": "_:c14n79"
+            "@id": "_:c14n78"
          },
          {
-            "@id": "_:c14n95"
+            "@id": "_:c14n93"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5837,13 +5648,10 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n159"
-         },
-         {
             "@id": "_:c14n3"
          },
          {
-            "@id": "_:c14n97"
+            "@id": "_:c14n95"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5866,13 +5674,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n178"
+            "@id": "_:c14n171"
          },
          {
-            "@id": "_:c14n180"
+            "@id": "_:c14n173"
          },
          {
-            "@id": "_:c14n239"
+            "@id": "_:c14n231"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5895,13 +5703,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n175"
+            "@id": "_:c14n168"
          },
          {
-            "@id": "_:c14n183"
+            "@id": "_:c14n176"
          },
          {
-            "@id": "_:c14n240"
+            "@id": "_:c14n232"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Event"
@@ -5927,13 +5735,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n102"
+            "@id": "_:c14n100"
          },
          {
-            "@id": "_:c14n229"
+            "@id": "_:c14n222"
          },
          {
-            "@id": "_:c14n45"
+            "@id": "_:c14n44"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5956,31 +5764,31 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n106"
+            "@id": "_:c14n104"
          },
          {
-            "@id": "_:c14n132"
+            "@id": "_:c14n126"
          },
          {
-            "@id": "_:c14n210"
+            "@id": "_:c14n203"
          },
          {
-            "@id": "_:c14n226"
+            "@id": "_:c14n219"
          },
          {
-            "@id": "_:c14n58"
+            "@id": "_:c14n57"
          },
          {
-            "@id": "_:c14n60"
+            "@id": "_:c14n59"
          },
          {
-            "@id": "_:c14n71"
+            "@id": "_:c14n70"
          },
          {
-            "@id": "_:c14n93"
+            "@id": "_:c14n91"
          },
          {
-            "@id": "_:c14n96"
+            "@id": "_:c14n94"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6003,13 +5811,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n192"
+            "@id": "_:c14n185"
          },
          {
-            "@id": "_:c14n202"
+            "@id": "_:c14n195"
          },
          {
-            "@id": "_:c14n233"
+            "@id": "_:c14n225"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Organization"
@@ -6035,31 +5843,31 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n128"
+            "@id": "_:c14n122"
          },
          {
-            "@id": "_:c14n165"
+            "@id": "_:c14n158"
          },
          {
-            "@id": "_:c14n177"
+            "@id": "_:c14n170"
          },
          {
-            "@id": "_:c14n228"
+            "@id": "_:c14n221"
+         },
+         {
+            "@id": "_:c14n241"
          },
          {
             "@id": "_:c14n249"
          },
          {
-            "@id": "_:c14n257"
+            "@id": "_:c14n36"
          },
          {
-            "@id": "_:c14n37"
+            "@id": "_:c14n41"
          },
          {
-            "@id": "_:c14n42"
-         },
-         {
-            "@id": "_:c14n78"
+            "@id": "_:c14n77"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6082,7 +5890,7 @@
       ],
       "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "_:c14n253"
+            "@id": "_:c14n245"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6185,37 +5993,37 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n116"
+            "@id": "_:c14n111"
          },
          {
-            "@id": "_:c14n138"
+            "@id": "_:c14n132"
          },
          {
-            "@id": "_:c14n146"
+            "@id": "_:c14n141"
          },
          {
             "@id": "_:c14n16"
          },
          {
+            "@id": "_:c14n160"
+         },
+         {
+            "@id": "_:c14n165"
+         },
+         {
             "@id": "_:c14n167"
          },
          {
-            "@id": "_:c14n172"
-         },
-         {
-            "@id": "_:c14n174"
-         },
-         {
-            "@id": "_:c14n255"
+            "@id": "_:c14n247"
          },
          {
             "@id": "_:c14n4"
          },
          {
-            "@id": "_:c14n63"
+            "@id": "_:c14n62"
          },
          {
-            "@id": "_:c14n70"
+            "@id": "_:c14n69"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6313,13 +6121,10 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n112"
+            "@id": "_:c14n110"
          },
          {
-            "@id": "_:c14n115"
-         },
-         {
-            "@id": "_:c14n217"
+            "@id": "_:c14n210"
          },
          {
             "@id": "_:c14n23"
@@ -6328,7 +6133,7 @@
             "@id": "_:c14n25"
          },
          {
-            "@id": "_:c14n99"
+            "@id": "_:c14n97"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Event"
@@ -6360,7 +6165,7 @@
       ],
       "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "_:c14n246"
+            "@id": "_:c14n238"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#altLabel": [
@@ -6407,13 +6212,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n127"
+            "@id": "_:c14n121"
          },
          {
-            "@id": "_:c14n182"
+            "@id": "_:c14n175"
          },
          {
-            "@id": "_:c14n59"
+            "@id": "_:c14n58"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6436,13 +6241,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n230"
+            "@id": "_:c14n223"
          },
          {
-            "@id": "_:c14n82"
+            "@id": "_:c14n81"
          },
          {
-            "@id": "_:c14n84"
+            "@id": "_:c14n83"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6465,37 +6270,37 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n129"
+            "@id": "_:c14n123"
          },
          {
-            "@id": "_:c14n141"
+            "@id": "_:c14n135"
+         },
+         {
+            "@id": "_:c14n147"
          },
          {
             "@id": "_:c14n15"
          },
          {
-            "@id": "_:c14n152"
+            "@id": "_:c14n179"
          },
          {
-            "@id": "_:c14n186"
+            "@id": "_:c14n196"
+         },
+         {
+            "@id": "_:c14n198"
          },
          {
             "@id": "_:c14n20"
          },
          {
-            "@id": "_:c14n203"
+            "@id": "_:c14n204"
          },
          {
-            "@id": "_:c14n205"
+            "@id": "_:c14n235"
          },
          {
-            "@id": "_:c14n211"
-         },
-         {
-            "@id": "_:c14n243"
-         },
-         {
-            "@id": "_:c14n35"
+            "@id": "_:c14n34"
          },
          {
             "@id": "_:c14n9"
@@ -6521,13 +6326,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n126"
+            "@id": "_:c14n120"
          },
          {
-            "@id": "_:c14n145"
+            "@id": "_:c14n140"
          },
          {
-            "@id": "_:c14n69"
+            "@id": "_:c14n68"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6550,22 +6355,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n110"
-         },
-         {
-            "@id": "_:c14n121"
-         },
-         {
-            "@id": "_:c14n133"
+            "@id": "_:c14n127"
          },
          {
             "@id": "_:c14n21"
          },
          {
-            "@id": "_:c14n219"
-         },
-         {
-            "@id": "_:c14n231"
+            "@id": "_:c14n212"
          },
          {
             "@id": "_:c14n24"
@@ -6574,7 +6370,7 @@
             "@id": "_:c14n30"
          },
          {
-            "@id": "_:c14n64"
+            "@id": "_:c14n63"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Relationship"
@@ -6606,7 +6402,7 @@
       ],
       "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "_:c14n90"
+            "@id": "_:c14n88"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6694,10 +6490,10 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n107"
+            "@id": "_:c14n105"
          },
          {
-            "@id": "_:c14n124"
+            "@id": "_:c14n118"
          },
          {
             "@id": "_:c14n28"
@@ -6723,10 +6519,10 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n215"
+            "@id": "_:c14n208"
          },
          {
-            "@id": "_:c14n38"
+            "@id": "_:c14n37"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6816,7 +6612,7 @@
       ],
       "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "_:c14n119"
+            "@id": "_:c14n114"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -6904,7 +6700,7 @@
       ],
       "http://www.w3.org/2002/07/owl#unionOf": [
          {
-            "@id": "_:c14n234"
+            "@id": "_:c14n226"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#definition": [
@@ -7291,13 +7087,13 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n158"
+            "@id": "_:c14n153"
          },
          {
-            "@id": "_:c14n53"
+            "@id": "_:c14n52"
          },
          {
-            "@id": "_:c14n88"
+            "@id": "_:c14n86"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Event"
@@ -7326,31 +7122,31 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n118"
+            "@id": "_:c14n113"
          },
          {
             "@id": "_:c14n12"
          },
          {
-            "@id": "_:c14n168"
+            "@id": "_:c14n161"
          },
          {
-            "@id": "_:c14n171"
+            "@id": "_:c14n164"
          },
          {
-            "@id": "_:c14n194"
+            "@id": "_:c14n187"
          },
          {
-            "@id": "_:c14n206"
+            "@id": "_:c14n199"
          },
          {
-            "@id": "_:c14n216"
+            "@id": "_:c14n209"
          },
          {
-            "@id": "_:c14n52"
+            "@id": "_:c14n51"
          },
          {
-            "@id": "_:c14n73"
+            "@id": "_:c14n72"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/Event"
@@ -7376,22 +7172,22 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n134"
+            "@id": "_:c14n128"
          },
          {
-            "@id": "_:c14n148"
+            "@id": "_:c14n143"
          },
          {
-            "@id": "_:c14n227"
+            "@id": "_:c14n220"
          },
          {
-            "@id": "_:c14n245"
+            "@id": "_:c14n237"
          },
          {
-            "@id": "_:c14n36"
+            "@id": "_:c14n35"
          },
          {
-            "@id": "_:c14n54"
+            "@id": "_:c14n53"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/HasAliases"
@@ -7477,40 +7273,46 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n103"
+            "@id": "_:c14n101"
          },
          {
-            "@id": "_:c14n108"
+            "@id": "_:c14n106"
          },
          {
-            "@id": "_:c14n120"
+            "@id": "_:c14n115"
          },
          {
-            "@id": "_:c14n122"
+            "@id": "_:c14n116"
          },
          {
-            "@id": "_:c14n137"
+            "@id": "_:c14n131"
          },
          {
-            "@id": "_:c14n139"
+            "@id": "_:c14n133"
          },
          {
-            "@id": "_:c14n142"
+            "@id": "_:c14n136"
          },
          {
-            "@id": "_:c14n164"
+            "@id": "_:c14n157"
          },
          {
-            "@id": "_:c14n176"
+            "@id": "_:c14n169"
          },
          {
-            "@id": "_:c14n187"
+            "@id": "_:c14n180"
          },
          {
             "@id": "_:c14n19"
          },
          {
-            "@id": "_:c14n213"
+            "@id": "_:c14n206"
+         },
+         {
+            "@id": "_:c14n211"
+         },
+         {
+            "@id": "_:c14n217"
          },
          {
             "@id": "_:c14n218"
@@ -7519,49 +7321,43 @@
             "@id": "_:c14n224"
          },
          {
-            "@id": "_:c14n225"
+            "@id": "_:c14n229"
          },
          {
-            "@id": "_:c14n232"
+            "@id": "_:c14n230"
          },
          {
-            "@id": "_:c14n237"
-         },
-         {
-            "@id": "_:c14n238"
+            "@id": "_:c14n234"
          },
          {
             "@id": "_:c14n242"
          },
          {
-            "@id": "_:c14n250"
+            "@id": "_:c14n244"
          },
          {
-            "@id": "_:c14n252"
+            "@id": "_:c14n38"
          },
          {
-            "@id": "_:c14n39"
+            "@id": "_:c14n42"
          },
          {
-            "@id": "_:c14n43"
-         },
-         {
-            "@id": "_:c14n48"
+            "@id": "_:c14n47"
          },
          {
             "@id": "_:c14n5"
          },
          {
-            "@id": "_:c14n68"
+            "@id": "_:c14n67"
          },
          {
-            "@id": "_:c14n75"
+            "@id": "_:c14n74"
          },
          {
-            "@id": "_:c14n77"
+            "@id": "_:c14n76"
          },
          {
-            "@id": "_:c14n85"
+            "@id": "_:c14n84"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/HasAliases"
@@ -7625,22 +7421,22 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n104"
+            "@id": "_:c14n102"
          },
          {
-            "@id": "_:c14n179"
+            "@id": "_:c14n172"
          },
          {
-            "@id": "_:c14n199"
+            "@id": "_:c14n192"
          },
          {
-            "@id": "_:c14n247"
+            "@id": "_:c14n239"
          },
          {
-            "@id": "_:c14n55"
+            "@id": "_:c14n54"
          },
          {
-            "@id": "_:c14n74"
+            "@id": "_:c14n73"
          },
          {
             "@id": "https://w3id.org/linkml/tests/kitchen_sink/HasAliases"
@@ -7692,43 +7488,40 @@
             "@id": "_:c14n10"
          },
          {
-            "@id": "_:c14n100"
+            "@id": "_:c14n129"
          },
          {
-            "@id": "_:c14n135"
+            "@id": "_:c14n134"
          },
          {
             "@id": "_:c14n14"
          },
          {
-            "@id": "_:c14n140"
+            "@id": "_:c14n142"
          },
          {
-            "@id": "_:c14n147"
-         },
-         {
-            "@id": "_:c14n161"
-         },
-         {
-            "@id": "_:c14n162"
+            "@id": "_:c14n155"
          },
          {
             "@id": "_:c14n17"
          },
          {
+            "@id": "_:c14n186"
+         },
+         {
+            "@id": "_:c14n189"
+         },
+         {
             "@id": "_:c14n193"
          },
          {
-            "@id": "_:c14n196"
+            "@id": "_:c14n55"
          },
          {
-            "@id": "_:c14n200"
+            "@id": "_:c14n61"
          },
          {
-            "@id": "_:c14n56"
-         },
-         {
-            "@id": "_:c14n62"
+            "@id": "_:c14n96"
          },
          {
             "@id": "_:c14n98"
@@ -7777,10 +7570,10 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
          {
-            "@id": "_:c14n157"
+            "@id": "_:c14n152"
          },
          {
-            "@id": "_:c14n222"
+            "@id": "_:c14n215"
          },
          {
             "@id": "_:c14n26"
@@ -7843,7 +7636,7 @@
             "@id": "_:c14n29"
          },
          {
-            "@id": "_:c14n76"
+            "@id": "_:c14n75"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -7907,7 +7700,7 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#range": [
          {
-            "@id": "_:c14n125"
+            "@id": "_:c14n119"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#definition": [
@@ -7984,7 +7777,7 @@
       "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute2",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#DatatypeProperty"
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty"
          }
       ],
       "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8002,7 +7795,7 @@
       "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute3",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#DatatypeProperty"
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty"
          }
       ],
       "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8020,7 +7813,7 @@
       "@id": "https://w3id.org/linkml/tests/kitchen_sink/attribute4",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
-            "@id": "http://www.w3.org/2002/07/owl#DatatypeProperty"
+            "@id": "http://www.w3.org/2002/07/owl#ObjectProperty"
          }
       ],
       "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -8673,7 +8466,7 @@
       ],
       "http://www.w3.org/2000/01/rdf-schema#range": [
          {
-            "@id": "_:c14n72"
+            "@id": "_:c14n71"
          }
       ],
       "http://www.w3.org/2004/02/skos/core#inScheme": [
