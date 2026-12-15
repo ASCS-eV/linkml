@@ -431,6 +431,22 @@ maximum). A bound that SPARQL cannot compare with the range's datatype, or a pai
 warning rather than emitting a constraint that rejects every value or picks the wrong bound.
 
 
+Abstract Classes
+^^^^^^^^^^^^^^^^
+
+An abstract class cannot be directly instantiated. For each one, a separate shape that targets the class
+requires that at least one ``rdf:type`` of an instance is a proper subclass of it: one that the schema declares,
+or one that the data graph declares with ``rdfs:subClassOf``. The second case covers subclasses from schemas that
+extend this one, so their ontology has to be part of the data graph
+(`SHACL §3.2 <https://www.w3.org/TR/shacl/#data-graph>`_).
+
+There is no such shape if a concrete class has the same ``class_uri``, or if the abstract class is mapped to a
+class of which everything is an instance (``linkml:Any``, ``owl:Thing`` or ``rdfs:Resource``).
+
+For an abstract class with one subclass, ``gen-owl`` states that every instance belongs to that subclass. With
+inference, a direct instance then has the type of the subclass and conforms. To reject it, generate the
+ontology with ``--skip-abstract-class-as-unionof-subclasses``.
+
 Command Line
 ^^^^^^^^^^^^
 
