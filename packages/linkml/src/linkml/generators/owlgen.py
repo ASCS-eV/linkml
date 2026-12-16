@@ -489,6 +489,12 @@ class OwlSchemaGenerator(Generator):
     language-tagged.  Conforms to :rfc:`5646` (BCP 47).
     """
 
+    describe_external_properties: bool = True
+    """If False, slots whose emitted URI lies outside their defining schema's own
+    namespace receive only their OWL property-role declaration (required by
+    OWL 2 DL §5.8.1 when restricted) without attaching local metadata, domains,
+    ranges, or sub-property axioms onto foreign vocabulary IRIs (W3C WebArch §2.2.2)."""
+
     # Metaslot ranges that represent human-readable text (eligible for language tags).
     # Everything else (uri, uriorcurie, datetime, boolean, integer, classes, enums, …)
     # is technical and must never be language-tagged.
@@ -957,6 +963,10 @@ class OwlSchemaGenerator(Generator):
         """Whether *uri* falls inside the defining schema's own namespace."""
         own = self._element_own_namespaces(element)
         return bool(own) and str(uri).startswith(own)
+
+    def _is_external_property(self, slot: SlotDefinition, slot_uri: URIRef) -> bool:
+        """Whether *slot* emits a property URI outside its defining schema's own namespace."""
+        return not self._is_own_namespace_uri(slot_uri, slot)
 
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
@@ -1948,6 +1958,9 @@ class OwlSchemaGenerator(Generator):
                 logger.warning(f"Ambiguous attribute: {slot.name} {slot_uri}")
                 return
 
+        if not self.describe_external_properties and self._is_external_property(slot, slot_uri):
+            return
+
         self.add_metadata(slot, slot_uri)
 
         if attribute:
@@ -2541,6 +2554,10 @@ class OwlSchemaGenerator(Generator):
         # sv.all_slots(attributes=True) would include them and give a false positive.
         if top_slot.name not in sv.all_slots(imports=True, attributes=False):
             return False
+        if not self.describe_external_properties and self._is_external_property(top_slot, self._prop_uri(top_slot)):
+            # add_slot withheld the global rdfs:range on this foreign property URI,
+            # so a local owl:allValuesFrom restriction is not entailed and must stay.
+            return False
         # Only a range explicitly declared on the slot or an ancestor is emitted as rdfs:range;
         # a slot falling back to default_range has no global rdfs:range axiom to make local restrictions vacuous.
         range_name = self._declared_slot_range(top_slot)
@@ -3098,6 +3115,16 @@ class OwlSchemaGenerator(Generator):
     help=(
         "Reduce blank-node label churn across edits. See "
         "https://linkml.io/linkml/howtos/collaborative-development.html#rdf-in-version-control"
+    ),
+)
+@click.option(
+    "--describe-external-properties/--no-describe-external-properties",
+    default=True,
+    show_default=True,
+    help=(
+        "If false, slots whose emitted URI lies outside their defining schema's own "
+        "namespace receive only their OWL property-role declaration without local "
+        "metadata, domain, range, or sub-property axioms on the foreign IRI."
     ),
 )
 @normalize_prefixes_option
