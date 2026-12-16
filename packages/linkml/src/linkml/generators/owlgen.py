@@ -262,6 +262,12 @@ class OwlSchemaGenerator(Generator):
         "permissible_value",
     )
 
+    describe_external_properties: bool = True
+    """If False, slots whose emitted URI lies outside their defining schema's own
+    namespace receive only their OWL property-role declaration (required by
+    OWL 2 DL §5.8.1 when restricted) without attaching local metadata, domains,
+    ranges, or sub-property axioms onto foreign vocabulary IRIs (W3C WebArch §2.2.2)."""
+
     # Metaslot ranges that represent human-readable text (eligible for language tags).
     # Everything else (uri, uriorcurie, datetime, boolean, integer, classes, enums, …)
     # is technical and must never be language-tagged.
@@ -607,6 +613,34 @@ class OwlSchemaGenerator(Generator):
                 else:
                     obj = Literal(v.value)
                 self.graph.add((uri, URIRef(k_uri), obj))
+
+    def _element_own_namespaces(self, element: Definition) -> tuple[str, ...]:
+        """Return namespace prefixes belonging to the schema that defines *element*."""
+        sv = self.schemaview
+        target = sv.schema
+        from_schema = getattr(element, "from_schema", None)
+        if from_schema and from_schema != sv.schema.id:
+            for schema in sv.schema_map.values():
+                if schema.id == from_schema:
+                    target = schema
+                    break
+        namespaces: set[str] = set()
+        schema_id = str(target.id or "")
+        if schema_id:
+            if schema_id.endswith(("/", "#")):
+                namespaces.add(schema_id)
+            else:
+                namespaces.add(f"{schema_id}/")
+                namespaces.add(f"{schema_id}#")
+        default_pfx = target.default_prefix
+        if default_pfx and default_pfx in target.prefixes:
+            namespaces.add(str(target.prefixes[default_pfx].prefix_reference))
+        return tuple(namespaces)
+
+    def _is_external_property(self, slot: SlotDefinition, slot_uri: URIRef) -> bool:
+        """Whether *slot* emits a property URI outside its defining schema's own namespace."""
+        own = self._element_own_namespaces(slot)
+        return not (bool(own) and str(slot_uri).startswith(own))
 
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
@@ -1260,6 +1294,9 @@ class OwlSchemaGenerator(Generator):
                 logger.warning(f"Ambiguous attribute: {slot.name} {slot_uri}")
                 return
 
+        if not self.describe_external_properties and self._is_external_property(slot, slot_uri):
+            return
+
         self.add_metadata(slot, slot_uri)
 
         if attribute:
@@ -1541,6 +1578,10 @@ class OwlSchemaGenerator(Generator):
         # Use attributes=False so that class-level attribute slots are excluded;
         # sv.all_slots(attributes=True) would include them and give a false positive.
         if top_slot.name not in sv.all_slots(imports=True, attributes=False):
+            return False
+        if not self.describe_external_properties and self._is_external_property(top_slot, self._prop_uri(top_slot)):
+            # add_slot withheld the global rdfs:range on this foreign property URI,
+            # so a local owl:allValuesFrom restriction is not entailed and must stay.
             return False
         ts = sv.get_slot(top_slot.name)
         range_name = (ts.range if ts else None) or sv.schema.default_range
@@ -2114,6 +2155,16 @@ class OwlSchemaGenerator(Generator):
     help=(
         "Reduce blank-node label churn across edits. See "
         "https://linkml.io/linkml/howtos/collaborative-development.html#rdf-in-version-control"
+    ),
+)
+@click.option(
+    "--describe-external-properties/--no-describe-external-properties",
+    default=True,
+    show_default=True,
+    help=(
+        "If false, slots whose emitted URI lies outside their defining schema's own "
+        "namespace receive only their OWL property-role declaration without local "
+        "metadata, domain, range, or sub-property axioms on the foreign IRI."
     ),
 )
 @click.version_option(__version__, "-V", "--version")
