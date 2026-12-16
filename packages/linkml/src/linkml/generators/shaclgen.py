@@ -18,7 +18,7 @@ from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
 from rdflib.term import Node
 
 from linkml._version import __version__
-from linkml.generators.common.annotations import declared_annotation
+from linkml.generators.common.annotations import declared_annotation, text_language
 from linkml.generators.common.class_expression import CLASS_EXPRESSION_OPERATORS, class_membership, value_bounds
 from linkml.generators.common.prefixes import bind_preferred_prefixes, normalize_prefixes_option, preferred_prefixes
 from linkml.generators.common.subproperty import get_subproperty_values
@@ -2251,7 +2251,7 @@ class ShaclGenerator(Generator):
             # otherwise treat as Literal with derived XSD datatype.
             # String annotations are language-tagged when default_language is set;
             # non-string types (bool, int, float) keep their XSD datatype.
-            lang = self._resolve_language(item)
+            lang = text_language(N_predicate, self._resolve_language(item))
             if type(a["value"]) is extended_str and ":" in a["value"]:
                 N_object = URIRef(sv.expand_curie(a["value"]))
             elif isinstance(a["value"], str) and lang:
