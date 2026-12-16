@@ -494,6 +494,43 @@ class OwlSchemaGenerator(Generator):
     # is technical and must never be language-tagged.
     _LANGUAGE_TAGGABLE_RANGES: ClassVar[frozenset[str]] = frozenset({"string", "ncname"})
 
+    # Mapped metaslots whose LinkML metamodel range is ``string`` or ``ncname``
+    # (meta.yaml) but whose values are technical tokens, identifiers, codes, or
+    # URIs rather than natural-language prose (RDF 1.1 §3.3, RFC 5646, SHACL §5.2.1).
+    _NON_LINGUISTIC_METASLOTS: ClassVar[frozenset[str]] = frozenset(
+        {
+            "version",
+            "license",
+            "conforms_to",
+            "in_language",
+            "ucum_code",
+            "iec61360code",
+            "symbol",
+            "abbreviation",
+            "prefix_prefix",
+        }
+    )
+
+    # Built-in OWL 2 ontology properties (OWL 2 Structural Specification §5.5,
+    # OWL 2 RDF-Based Semantics Table 5.5, W3C owl: ontology) declared with
+    # rdfs:domain owl:Ontology and rdfs:range owl:Ontology: their values are
+    # ontology IRIs, never string literals.
+    _OWL_ONTOLOGY_IRI_ANNOTATIONS: ClassVar[frozenset[URIRef]] = frozenset(
+        {OWL.priorVersion, OWL.backwardCompatibleWith, OWL.incompatibleWith}
+    )
+
+    # Standard technical annotation properties whose literal values are version
+    # tokens or identifiers rather than natural-language prose (RDF 1.1 §3.3).
+    _NON_LINGUISTIC_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
+        {
+            OWL.versionInfo,
+            DCTERMS.identifier,
+            DCTERMS.license,
+            DCTERMS.conformsTo,
+            URIRef("http://purl.org/pav/version"),
+        }
+    )
+
     # The built-in annotation properties of OWL 2 (Structural Specification §5.5, Table 5).
     _BUILTIN_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
         {
@@ -828,7 +865,8 @@ class OwlSchemaGenerator(Generator):
                 metaslot_value = [metaslot_value]
             for v in metaslot_value:
                 if metaslot_range in msv.all_types():
-                    obj = self._metaslot_term(metaslot_range, v, lang, f"{metaslot_name} of {uri}")
+                    effective_lang = None if metaslot_name in self._NON_LINGUISTIC_METASLOTS else lang
+                    obj = self._metaslot_term(metaslot_range, v, effective_lang, f"{metaslot_name} of {uri}")
                 elif metaslot_range in msv.all_subsets():
                     obj = Literal(v)  # TODO
                 elif metaslot_range in msv.all_classes():
@@ -873,11 +911,24 @@ class OwlSchemaGenerator(Generator):
                 if k_uri == k:
                     k_uri = None
             if k_uri:
+                pred_uri = URIRef(k_uri)
                 if isinstance(v.value, str):
-                    obj = self._literal(v.value, e)
+                    if pred_uri in self._OWL_ONTOLOGY_IRI_ANNOTATIONS:
+                        expanded_val = this_sv.expand_curie(v.value)
+                        if link_iri(msv, expanded_val) is not None:
+                            obj = URIRef(expanded_val)
+                        else:
+                            logger.warning(
+                                f"{pred_uri} on {uri}: {v.value!r} is neither an IRI nor a CURIE; written as a literal"
+                            )
+                            obj = Literal(v.value)
+                    elif pred_uri in self._NON_LINGUISTIC_ANNOTATION_PROPERTIES:
+                        obj = Literal(v.value)
+                    else:
+                        obj = self._literal(v.value, e)
                 else:
                     obj = Literal(v.value)
-                self.graph.add((uri, URIRef(k_uri), obj))
+                self.graph.add((uri, pred_uri, obj))
 
     def _element_own_namespaces(self, element: Element) -> tuple[str, ...]:
         """Return namespace prefixes belonging to the schema that defines *element*."""
