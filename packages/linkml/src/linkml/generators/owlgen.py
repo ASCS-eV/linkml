@@ -489,10 +489,47 @@ class OwlSchemaGenerator(Generator):
     language-tagged.  Conforms to :rfc:`5646` (BCP 47).
     """
 
+    describe_external_properties: bool = True
+    """If False, slots whose emitted URI belongs to a namespace outside this schema's
+    own namespace receive only their OWL property-role declaration (required by OWL 2 DL
+    §5.8.1 when restricted) without attaching local metadata, ranges, domains, or
+    sub-property axioms onto foreign vocabulary IRIs."""
+
     # Metaslot ranges that represent human-readable text (eligible for language tags).
     # Everything else (uri, uriorcurie, datetime, boolean, integer, classes, enums, …)
     # is technical and must never be language-tagged.
     _LANGUAGE_TAGGABLE_RANGES: ClassVar[frozenset[str]] = frozenset({"string", "ncname"})
+
+    # Metaslots whose metamodel range is ``string`` but whose values are technical
+    # identifiers, codes, or URIs rather than natural-language prose.
+    _NON_LINGUISTIC_METASLOTS: ClassVar[frozenset[str]] = frozenset(
+        {"version", "license", "conforms_to", "in_language", "id", "pattern"}
+    )
+
+    # Built-in OWL 2 ontology-reference annotation properties (Structural Spec §5.5,
+    # OWL 2 RDF Mapping Table 1) whose values are always ontology IRIs.
+    _OWL_ONTOLOGY_IRI_ANNOTATIONS: ClassVar[frozenset[URIRef]] = frozenset(
+        {OWL.priorVersion, OWL.backwardCompatibleWith, OWL.incompatibleWith}
+    )
+
+    # DCMI Metadata Terms ontology-header predicates whose formal DCMI range is a
+    # non-literal resource (LicenseDocument, Standard, Agent, Resource): emit an IRI
+    # when the value is an explicit absolute IRI.
+    _DCMI_RESOURCE_HEADER_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
+        {DCTERMS.license, DCTERMS.conformsTo, DCTERMS.publisher, DCTERMS.references, DCTERMS.creator}
+    )
+
+    # Standard technical annotation properties whose literal values are identifiers or
+    # version tokens and must never receive a BCP 47 language tag.
+    _NON_LINGUISTIC_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
+        {
+            OWL.versionInfo,
+            DCTERMS.identifier,
+            DCTERMS.license,
+            DCTERMS.conformsTo,
+            URIRef("http://purl.org/pav/version"),
+        }
+    )
 
     # The built-in annotation properties of OWL 2 (Structural Specification §5.5, Table 5).
     _BUILTIN_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
@@ -828,7 +865,15 @@ class OwlSchemaGenerator(Generator):
                 metaslot_value = [metaslot_value]
             for v in metaslot_value:
                 if metaslot_range in msv.all_types():
-                    obj = self._metaslot_term(metaslot_range, v, lang, f"{metaslot_name} of {uri}")
+                    effective_lang = None if metaslot_name in self._NON_LINGUISTIC_METASLOTS else lang
+                    if (
+                        metaslot_uri in self._DCMI_RESOURCE_HEADER_PROPERTIES
+                        and isinstance(v, str)
+                        and self._as_explicit_iri(v) is not None
+                    ):
+                        obj = self._as_explicit_iri(v)
+                    else:
+                        obj = self._metaslot_term(metaslot_range, v, effective_lang, f"{metaslot_name} of {uri}")
                 elif metaslot_range in msv.all_subsets():
                     obj = Literal(v)  # TODO
                 elif metaslot_range in msv.all_classes():
@@ -873,11 +918,61 @@ class OwlSchemaGenerator(Generator):
                 if k_uri == k:
                     k_uri = None
             if k_uri:
+                pred_uri = URIRef(k_uri)
                 if isinstance(v.value, str):
-                    obj = self._literal(v.value, e)
+                    if pred_uri in self._OWL_ONTOLOGY_IRI_ANNOTATIONS:
+                        expanded_val = this_sv.expand_curie(v.value)
+                        if link_iri(msv, expanded_val) is not None:
+                            obj = URIRef(expanded_val)
+                        else:
+                            obj = Literal(v.value)
+                    elif (
+                        pred_uri in self._DCMI_RESOURCE_HEADER_PROPERTIES
+                        and (iri_val := self._as_explicit_iri(v.value)) is not None
+                    ):
+                        obj = iri_val
+                    elif pred_uri in self._NON_LINGUISTIC_ANNOTATION_PROPERTIES:
+                        obj = Literal(v.value)
+                    else:
+                        obj = self._literal(v.value, e)
                 else:
                     obj = Literal(v.value)
-                self.graph.add((uri, URIRef(k_uri), obj))
+                self.graph.add((uri, pred_uri, obj))
+
+    def _as_explicit_iri(self, value: str) -> URIRef | None:
+        """Return *value* as a ``URIRef`` when it is an explicit absolute IRI (e.g. ``https://...``)."""
+        text = value.strip()
+        if not text or not re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:(?://|[^/\s])", text):
+            return None
+        # Exclude compact CURIEs whose prefix is a schema prefix rather than a URI scheme,
+        # except well-known absolute URI schemes (http, https, urn, did, ftp, mailto).
+        scheme = text.split(":", 1)[0].lower()
+        if "://" not in text and scheme not in {"urn", "did", "mailto"}:
+            return None
+        if link_iri(self.metamodel_schemaview, text) is None:
+            return None
+        return URIRef(text)
+
+    def _own_namespaces(self) -> tuple[str, ...]:
+        """Return namespace prefixes belonging to this schema itself."""
+        sv = self.schemaview
+        namespaces: set[str] = set()
+        schema_id = str(sv.schema.id or "")
+        if schema_id:
+            if schema_id.endswith(("/", "#")):
+                namespaces.add(schema_id)
+            else:
+                namespaces.add(f"{schema_id}/")
+                namespaces.add(f"{schema_id}#")
+        default_pfx = sv.schema.default_prefix
+        if default_pfx and default_pfx in sv.schema.prefixes:
+            namespaces.add(str(sv.schema.prefixes[default_pfx].prefix_reference))
+        return tuple(namespaces)
+
+    def _is_own_namespace_uri(self, uri: URIRef) -> bool:
+        """Whether *uri* falls inside this schema's own namespace."""
+        own = self._own_namespaces()
+        return bool(own) and str(uri).startswith(own)
 
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
@@ -972,12 +1067,19 @@ class OwlSchemaGenerator(Generator):
                         )
                     )
         if cls.class_uri:
-            # If a class_ur is assigned, and it is different from model class_uri, then
-            # Add an assertion that links the two
-            mapped_uri = sv.get_uri(cls, expand=True, native=not self.use_native_uris)
-            if cls_uri != mapped_uri:
+            # If a class_uri is assigned, and it is different from model class_uri, then
+            # Add an assertion that links the two. Never emit self-matches, and under
+            # --no-use-native-uris never link a published class IRI to an undeclared
+            # disambiguation name in the same schema namespace.
+            mapped_uri = URIRef(sv.get_uri(cls, expand=True, native=not self.use_native_uris))
+            same_own_ns = (
+                not self.use_native_uris
+                and self._is_own_namespace_uri(cls_uri)
+                and self._is_own_namespace_uri(mapped_uri)
+            )
+            if cls_uri != mapped_uri and not same_own_ns:
                 p = OWL.equivalentClass if self.assert_equivalent_classes else SKOS.exactMatch
-                self.graph.add((URIRef(cls_uri), p, URIRef(mapped_uri)))
+                self.graph.add((URIRef(cls_uri), p, mapped_uri))
         subject_expr = URIRef(cls_uri)
         if self.mixins_as_expressions and cls.mixin:
             subject_expr = self._some_values_from(self._metaslot_uri("mixins"), subject_expr)
@@ -1859,6 +1961,9 @@ class OwlSchemaGenerator(Generator):
             if n > 1:
                 logger.warning(f"Ambiguous attribute: {slot.name} {slot_uri}")
                 return
+
+        if not self.describe_external_properties and not self._is_own_namespace_uri(slot_uri):
+            return
 
         self.add_metadata(slot, slot_uri)
 
@@ -3010,6 +3115,16 @@ class OwlSchemaGenerator(Generator):
     help=(
         "Reduce blank-node label churn across edits. See "
         "https://linkml.io/linkml/howtos/collaborative-development.html#rdf-in-version-control"
+    ),
+)
+@click.option(
+    "--describe-external-properties/--no-describe-external-properties",
+    default=True,
+    show_default=True,
+    help=(
+        "If false, slots whose URI lies outside this schema's own namespace receive "
+        "only their OWL property-role declaration without local metadata, range, "
+        "domain, or sub-property axioms on the foreign IRI."
     ),
 )
 @normalize_prefixes_option
