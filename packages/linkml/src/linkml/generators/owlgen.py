@@ -879,6 +879,34 @@ class OwlSchemaGenerator(Generator):
                     obj = Literal(v.value)
                 self.graph.add((uri, URIRef(k_uri), obj))
 
+    def _element_own_namespaces(self, element: Element) -> tuple[str, ...]:
+        """Return namespace prefixes belonging to the schema that defines *element*."""
+        sv = self.schemaview
+        target = sv.schema
+        from_schema = getattr(element, "from_schema", None)
+        if from_schema and from_schema != sv.schema.id:
+            for schema in sv.schema_map.values():
+                if schema.id == from_schema:
+                    target = schema
+                    break
+        namespaces: set[str] = set()
+        schema_id = str(target.id or "")
+        if schema_id:
+            if schema_id.endswith(("/", "#")):
+                namespaces.add(schema_id)
+            else:
+                namespaces.add(f"{schema_id}/")
+                namespaces.add(f"{schema_id}#")
+        default_pfx = target.default_prefix
+        if default_pfx and default_pfx in target.prefixes:
+            namespaces.add(str(target.prefixes[default_pfx].prefix_reference))
+        return tuple(namespaces)
+
+    def _is_own_namespace_uri(self, uri: URIRef, element: Element) -> bool:
+        """Whether *uri* falls inside the defining schema's own namespace."""
+        own = self._element_own_namespaces(element)
+        return bool(own) and str(uri).startswith(own)
+
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
     ) -> URIRef | BNode | Literal:
@@ -972,12 +1000,21 @@ class OwlSchemaGenerator(Generator):
                         )
                     )
         if cls.class_uri:
-            # If a class_ur is assigned, and it is different from model class_uri, then
-            # Add an assertion that links the two
-            mapped_uri = sv.get_uri(cls, expand=True, native=not self.use_native_uris)
-            if cls_uri != mapped_uri:
+            # Link the emitted class URI to its alternative URI only when they
+            # actually differ (URIRef vs str previously made this always true,
+            # emitting self skos:exactMatch / owl:equivalentClass triples).
+            # Under --no-use-native-uris, also skip linking a class_uri in the
+            # schema's own namespace back to an undeclared disambiguation alias
+            # in the same namespace (W3C SKOS §10.6.1, OWL 2 §5.8.1).
+            mapped_uri = URIRef(sv.get_uri(cls, expand=True, native=not self.use_native_uris))
+            same_own_ns = (
+                not self.use_native_uris
+                and self._is_own_namespace_uri(cls_uri, cls)
+                and self._is_own_namespace_uri(mapped_uri, cls)
+            )
+            if cls_uri != mapped_uri and not same_own_ns:
                 p = OWL.equivalentClass if self.assert_equivalent_classes else SKOS.exactMatch
-                self.graph.add((URIRef(cls_uri), p, URIRef(mapped_uri)))
+                self.graph.add((URIRef(cls_uri), p, mapped_uri))
         subject_expr = URIRef(cls_uri)
         if self.mixins_as_expressions and cls.mixin:
             subject_expr = self._some_values_from(self._metaslot_uri("mixins"), subject_expr)

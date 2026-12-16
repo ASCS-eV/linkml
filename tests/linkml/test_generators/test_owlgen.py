@@ -4560,3 +4560,52 @@ slots:
     assert len(exprs) == 1
     assert owltypes == {RDFS.Literal}
     assert gen.graph.value(exprs[0], OWL.onDatatype) == XSD.decimal
+
+
+@pytest.mark.parametrize("use_native_uris", [True, False])
+@pytest.mark.parametrize("assert_equivalent_classes", [True, False])
+def test_no_self_or_same_namespace_alias_exact_match(use_native_uris: bool, assert_equivalent_classes: bool):
+    """gen-owl must never emit self skos:exactMatch / owl:equivalentClass triples, and under
+    --no-use-native-uris must not link an own-namespace class_uri to an undeclared alias in
+    the same namespace (W3C SKOS §10.6.1, OWL 2 §5.8.1). Cross-namespace mappings are preserved."""
+    schema_yaml = """
+id: https://example.org/m/v1
+name: m
+prefixes:
+  ex: https://example.org/m/v1/
+  schema: http://schema.org/
+  linkml: https://w3id.org/linkml/
+default_prefix: ex
+imports:
+  - linkml:types
+classes:
+  Widget:
+    class_uri: ex:Widget
+  PrefixedBox:
+    class_uri: ex:Box
+  MyPerson:
+    class_uri: schema:Person
+"""
+    gen = OwlSchemaGenerator(
+        schema_yaml,
+        mergeimports=False,
+        metaclasses=False,
+        type_objects=False,
+        use_native_uris=use_native_uris,
+        assert_equivalent_classes=assert_equivalent_classes,
+    )
+    g = Graph().parse(data=gen.serialize(), format="turtle")
+    pred = OWL.equivalentClass if assert_equivalent_classes else SKOS.exactMatch
+
+    # Never emit self-mappings (previously triggered because URIRef != str).
+    assert not any(s == o for s, _, o in g.triples((None, pred, None)))
+
+    ex = Namespace("https://example.org/m/v1/")
+    schema_ns = Namespace("http://schema.org/")
+    # Cross-namespace mapping stays intact in both modes.
+    if use_native_uris:
+        assert (ex.MyPerson, pred, schema_ns.Person) in g
+    else:
+        assert (schema_ns.Person, pred, ex.MyPerson) in g
+        # Under --no-use-native-uris, ex:Box must not link to undeclared phantom ex:PrefixedBox.
+        assert (ex.Box, pred, ex.PrefixedBox) not in g
