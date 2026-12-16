@@ -44,7 +44,7 @@ from linkml_runtime.linkml_model.meta import (
 from linkml_runtime.utils.formatutils import camelcase, underscore
 from linkml_runtime.utils.introspection import package_schemaview
 from linkml_runtime.utils.rdf_canonicalize import canonicalize_rdf_graph
-from linkml_runtime.utils.rdf_terms import link_iri, type_term, value_term
+from linkml_runtime.utils.rdf_terms import checked_iri, link_iri, type_term, value_term
 
 logger = logging.getLogger(__name__)
 
@@ -266,6 +266,42 @@ class OwlSchemaGenerator(Generator):
     # Everything else (uri, uriorcurie, datetime, boolean, integer, classes, enums, …)
     # is technical and must never be language-tagged.
     _LANGUAGE_TAGGABLE_RANGES: ClassVar[frozenset[str]] = frozenset({"string", "ncname"})
+
+    # Mapped metaslots whose LinkML metamodel range is ``string`` or ``ncname``
+    # (meta.yaml) but whose values are technical tokens, identifiers, codes, or
+    # URIs rather than natural-language prose (W3C RDF 1.1 §3.3, RFC 5646, SHACL §5.2.1).
+    _NON_LINGUISTIC_METASLOTS: ClassVar[frozenset[str]] = frozenset(
+        {
+            "version",
+            "license",
+            "conforms_to",
+            "in_language",
+            "ucum_code",
+            "iec61360code",
+            "symbol",
+            "abbreviation",
+            "prefix_prefix",
+        }
+    )
+
+    # Built-in OWL 2 ontology-versioning annotation properties (OWL 2 Structural
+    # Specification §5.5 Table 5, OWL 2 RDF-Based Semantics §5.5 Table 5.5,
+    # W3C owl.owl: rdfs:domain owl:Ontology ; rdfs:range owl:Ontology).
+    _OWL_ONTOLOGY_IRI_ANNOTATIONS: ClassVar[frozenset[URIRef]] = frozenset(
+        {OWL.priorVersion, OWL.backwardCompatibleWith, OWL.incompatibleWith}
+    )
+
+    # Standard technical annotation properties whose literal values are version
+    # tokens or identifiers rather than natural-language prose (W3C RDF 1.1 §3.3).
+    _NON_LINGUISTIC_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
+        {
+            OWL.versionInfo,
+            DCTERMS.identifier,
+            DCTERMS.license,
+            DCTERMS.conformsTo,
+            URIRef("http://purl.org/pav/version"),
+        }
+    )
 
     # The built-in annotation properties of OWL 2 (Structural Specification §5.5, Table 5).
     _BUILTIN_ANNOTATION_PROPERTIES: ClassVar[frozenset[URIRef]] = frozenset(
@@ -563,7 +599,8 @@ class OwlSchemaGenerator(Generator):
                 metaslot_value = [metaslot_value]
             for v in metaslot_value:
                 if metaslot_range in msv.all_types():
-                    obj = self._metaslot_term(metaslot_range, v, lang, f"{metaslot_name} of {uri}")
+                    effective_lang = None if metaslot_name in self._NON_LINGUISTIC_METASLOTS else lang
+                    obj = self._metaslot_term(metaslot_range, v, effective_lang, f"{metaslot_name} of {uri}")
                 elif metaslot_range in msv.all_subsets():
                     obj = Literal(v)  # TODO
                 else:
@@ -602,11 +639,30 @@ class OwlSchemaGenerator(Generator):
                 if k_uri == k:
                     k_uri = None
             if k_uri:
+                pred_uri = URIRef(k_uri)
                 if isinstance(v.value, str):
-                    obj = self._literal(v.value, e)
+                    if pred_uri in self._OWL_ONTOLOGY_IRI_ANNOTATIONS:
+                        obj = self._ontology_iri_annotation(v.value, pred_uri, uri)
+                    elif pred_uri in self._NON_LINGUISTIC_ANNOTATION_PROPERTIES:
+                        obj = Literal(v.value)
+                    else:
+                        obj = self._literal(v.value, e)
                 else:
                     obj = Literal(v.value)
-                self.graph.add((uri, URIRef(k_uri), obj))
+                self.graph.add((uri, pred_uri, obj))
+
+    def _ontology_iri_annotation(self, value: str, predicate: URIRef, owner: URIRef) -> URIRef | Literal:
+        """Resolve an OWL 2 ontology-property annotation value to a checked ``URIRef``,
+        falling back to an untagged ``Literal`` with a warning if it is not a valid IRI."""
+        expanded = self.schemaview.expand_curie(value)
+        iri = link_iri(self.metamodel_schemaview, expanded)
+        if iri is not None:
+            try:
+                return checked_iri(iri, f"{predicate} of {owner}")
+            except ValueError:
+                pass
+        logger.warning(f"{predicate} of {owner}: {value!r} is not a valid IRI or CURIE; written as a literal")
+        return Literal(value)
 
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
