@@ -278,6 +278,12 @@ class OwlSchemaGenerator(Generator):
         "permissible_value",
     )
 
+    describe_external_properties: bool = True
+    """If False, a property outside the namespaces of the schema that defines its slot is
+    only declared (OWL 2 Structural Specification §5.8.1): the schema does not own its
+    IRI (Architecture of the World Wide Web §2.2.2.1), so it adds no metadata and no axioms to it.
+    Only has an effect if ``use_native_uris`` is False, since native IRIs are the schema's own."""
+
     # Metaslot ranges that represent human-readable text (eligible for language tags).
     # Everything else (uri, uriorcurie, datetime, boolean, integer, classes, enums, …)
     # is technical and must never be language-tagged.
@@ -742,6 +748,22 @@ class OwlSchemaGenerator(Generator):
         except ValueError:
             logger.warning(f"{predicate} of {owner}: {value!r} is not a valid IRI or CURIE; written as a literal")
             return Literal(value)
+
+    def _is_only_declared(self, slot: SlotDefinition | None) -> bool:
+        """Whether :attr:`describe_external_properties` withholds the axioms and the metadata of the property of *slot*.
+
+        That is a property outside the namespaces of the schema that defines the slot: those of its ``id`` and its
+        ``default_prefix``, which names a prefix or is a namespace itself.
+        """
+        if self.describe_external_properties or slot is None:
+            return False
+        sv = self.schemaview
+        schema = next((s for s in sv.schema_map.values() if s.id == slot.from_schema), sv.schema)
+        namespaces = [schema.id] if schema.id.endswith(("/", "#")) else [f"{schema.id}/", f"{schema.id}#"]
+        if schema.default_prefix:
+            prefix = schema.prefixes.get(schema.default_prefix)
+            namespaces.append(prefix.prefix_reference if prefix else schema.default_prefix)
+        return not str(self._prop_uri(slot)).startswith(tuple(namespaces))
 
     def _metaslot_term(
         self, range_name: str, value: Any, language: str | None, origin: str
@@ -1549,6 +1571,8 @@ class OwlSchemaGenerator(Generator):
         role = self.slot_owl_type(slot)
         if slot_uri not in self._BUILTIN_ANNOTATION_PROPERTIES:
             self.graph.add((slot_uri, RDF.type, role))
+        if self._is_only_declared(slot):
+            return
         if self.metaclasses:
             # add metaclass which this property instantiates -- induces punning
             self.graph.add(
@@ -1588,7 +1612,8 @@ class OwlSchemaGenerator(Generator):
                 self.graph.add((slot_uri, RDFS.range, range_expr))
         if slot.domain:
             self.graph.add((slot_uri, RDFS.domain, self._class_uri(slot.domain)))
-        if slot.inverse:
+        if slot.inverse and not self._is_only_declared(self.schemaview.get_slot(slot.inverse, attributes=True)):
+            # the axiom relates both properties, so the domain and range of one constrain the other
             self.graph.add((slot_uri, OWL.inverseOf, self._prop_uri(slot.inverse)))
         characteristics = {
             "symmetric": OWL.SymmetricProperty,
@@ -2157,6 +2182,10 @@ class OwlSchemaGenerator(Generator):
         # Use attributes=False so that class-level attribute slots are excluded;
         # sv.all_slots(attributes=True) would include them and give a false positive.
         if top_slot.name not in sv.all_slots(imports=True, attributes=False):
+            return False
+        if self._is_only_declared(top_slot):
+            # add_slot withheld the global rdfs:range on this foreign property URI,
+            # so a local owl:allValuesFrom restriction is not entailed and must stay.
             return False
         # Only a range explicitly declared on the slot or an ancestor is emitted as rdfs:range;
         # a slot falling back to default_range has no global rdfs:range axiom to make local restrictions vacuous.
@@ -2727,6 +2756,16 @@ class OwlSchemaGenerator(Generator):
     ),
 )
 @normalize_prefixes_option
+@click.option(
+    "--describe-external-properties/--no-describe-external-properties",
+    default=True,
+    show_default=True,
+    help=(
+        "If false, a property whose IRI lies outside the namespaces of the schema that defines its slot is only "
+        "declared, without metadata and axioms. Only has an effect with --no-use-native-uris, since native IRIs "
+        "are the schema's own."
+    ),
+)
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile: str, metadata_profile: str, **kwargs: Any) -> None:
     """Generate an OWL representation of a LinkML model
