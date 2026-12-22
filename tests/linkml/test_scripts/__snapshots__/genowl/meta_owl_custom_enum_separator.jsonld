@@ -4879,14 +4879,6 @@
       ]
    },
    {
-      "@id": "http://www.w3.org/2001/XMLSchema#string",
-      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
-         {
-            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
-         }
-      ]
-   },
-   {
       "@id": "http://www.w3.org/2004/02/skos/core#altLabel",
       "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
          {
@@ -5197,6 +5189,19 @@
       "http://www.w3.org/2004/02/skos/core#inScheme": [
          {
             "@id": "https://w3id.org/linkml/tests/core"
+         }
+      ]
+   },
+   {
+      "@id": "https://w3id.org/linkml/tests/core/PhoneNumberType",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+         {
+            "@id": "http://www.w3.org/2000/01/rdf-schema#Datatype"
+         }
+      ],
+      "http://www.w3.org/2002/07/owl#equivalentClass": [
+         {
+            "@id": "http://www.w3.org/2001/XMLSchema#string"
          }
       ]
    },
