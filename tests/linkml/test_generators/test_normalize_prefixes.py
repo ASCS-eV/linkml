@@ -1039,24 +1039,24 @@ DIRECT_SCHEMA_ORG = _schema(
 )
 
 
-@pytest.mark.parametrize("generator", [ContextGenerator, ShExGenerator])
-def test_a_schema_that_declares_schema_for_https_does_not_load(tmp_path, generator):
-    """Why a schema writes ``sdo``: declaring ``schema`` for https://schema.org/ next to linkml:types,
-    which declares it for http://schema.org/, is refused by the generators built on SchemaLoader."""
-    (tmp_path / "schema.yaml").write_text(DIRECT_SCHEMA_ORG, encoding="utf-8")
-    with pytest.raises(ValueError, match="Prefix: schema mismatch"):
-        generator(str(tmp_path / "schema.yaml")).serialize()
-
-
+@pytest.mark.parametrize("normalize", [False, True])
 @pytest.mark.parametrize("generator", [OwlSchemaGenerator, ShaclGenerator])
-def test_a_schema_that_declares_schema_for_https_gets_the_imports_namespace(tmp_path, generator):
-    """... and gen-owl and gen-shacl read the name as the import declares it, so they write
-    http://schema.org/ IRIs for a class the schema puts in https://schema.org/."""
+def test_a_schema_can_declare_schema_for_https(tmp_path, generator, normalize):
+    """A schema that writes ``schema`` for https://schema.org/ itself, next to linkml:types, which declares
+    it for http://schema.org/, needs no option: the CURIE is read with the prefixes of the schema."""
     (tmp_path / "schema.yaml").write_text(DIRECT_SCHEMA_ORG, encoding="utf-8")
-    graph = Graph().parse(data=generator(str(tmp_path / "schema.yaml")).serialize(), format="turtle")
-    iris = {str(term) for triple in graph for term in triple}
-    assert f"{SCHEMA_ORG_HTTP}Person" in iris
-    assert f"{SCHEMA_ORG}Person" not in iris
+    turtle = generator(str(tmp_path / "schema.yaml"), normalize_prefixes=normalize).serialize()
+    iris = {str(term) for triple in Graph().parse(data=turtle, format="turtle") for term in triple}
+    assert f"@prefix schema: <{SCHEMA_ORG}> ." in turtle
+    assert f"{SCHEMA_ORG}Person" in iris
+    assert f"{SCHEMA_ORG_HTTP}Person" not in iris
+
+
+@pytest.mark.parametrize("normalize", [False, True])
+def test_the_context_of_a_schema_that_declares_schema_for_https(tmp_path, normalize):
+    """... and its JSON-LD context defines the name as the schema does."""
+    (tmp_path / "schema.yaml").write_text(DIRECT_SCHEMA_ORG, encoding="utf-8")
+    assert _context_prefixes(_context(str(tmp_path / "schema.yaml"), normalize))["schema"] == SCHEMA_ORG
 
 
 # How an import can use a prefix that only it declares, and what is no use of it.
@@ -1149,10 +1149,10 @@ def test_the_generators_write_what_the_plan_counts_as_use(tmp_path, use):
 @pytest.mark.parametrize("class_uri", ["prov:Provision", f"{NOT_PROV}Provision"], ids=["curie", "iri"])
 @pytest.mark.parametrize("imports", ["linkml:types module leaf", "linkml:types leaf module"])
 @pytest.mark.parametrize("using", ["module", "leaf"])
-def test_a_name_two_imports_declare_is_held_when_either_namespace_is_in_use(tmp_path, using, imports, class_uri):
-    """Imports may declare one name for two namespaces; which one LinkML reads depends on the import
-    order. The name is held whichever import uses its namespace and whichever is read first, by the
-    prefix of a CURIE or by an IRI of either namespace."""
+def test_a_name_two_imports_declare_is_held_when_its_namespace_is_in_use(tmp_path, using, imports, class_uri):
+    """Imports may declare one name for two namespaces; the first import listed keeps it, and the CURIEs
+    of the other are read as IRIs. The name is held if an element uses the namespace it is left with,
+    by the prefix of a CURIE or by an IRI."""
     for name in ("module", "leaf"):
         namespace = NOT_PROV if name == using else "http://example.org/unused/"
         body = f"classes:\n  Provision:\n    class_uri: {class_uri}\n" if name == using else ""
@@ -1164,11 +1164,9 @@ def test_a_name_two_imports_declare_is_held_when_either_namespace_is_in_use(tmp_
         _schema("holder", "w3prov: http://www.w3.org/ns/prov#\n", "", imports=imports), encoding="utf-8"
     )
     sv = SchemaView(str(tmp_path / "schema.yaml"))
-    written = written_prefixes(sv)
-    assert "prov" in written
-    if class_uri.startswith(NOT_PROV):
-        assert written["prov"] == NOT_PROV
-    assert preferred_prefixes(sv).reverse_prefix_map[PROV] == "w3prov"
+    held = imports.split()[1] == using
+    assert written_prefixes(sv).get("prov") == (NOT_PROV if held else None)
+    assert preferred_prefixes(sv).reverse_prefix_map[PROV] == ("w3prov" if held else "prov")
 
 
 def test_plan_does_not_depend_on_what_the_view_expanded_before(tmp_path):

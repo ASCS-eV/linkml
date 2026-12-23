@@ -846,7 +846,7 @@ class OwlSchemaGenerator(Generator):
                 k_uri = this_sv.expand_curie(k)
             else:
                 k_uri = this_sv.expand_curie(k)
-                if k_uri == k:
+                if k_uri == k and "://" not in k:  # a CURIE with an unknown prefix
                     k_uri = None
             if k_uri:
                 pred_uri = URIRef(k_uri)
