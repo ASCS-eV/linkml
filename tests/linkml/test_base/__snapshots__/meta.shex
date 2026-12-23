@@ -9,10 +9,10 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX skosxl: <http://www.w3.org/2008/05/skos-xl#>
 PREFIX pav: <http://purl.org/pav/>
 PREFIX oslc: <http://open-services.net/ns/core#>
-PREFIX schema1: <http://schema.org/>
+PREFIX schema: <http://schema.org/>
 PREFIX qudt: <http://qudt.org/schema/qudt/>
-PREFIX dc1: <http://purl.org/dc/terms/>
-PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX OIO: <http://www.geneontology.org/formats/oboInOwl#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 
 
 <String> xsd:string
@@ -131,17 +131,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -154,14 +154,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <AnonymousExpression> ] ?
     )
@@ -256,17 +256,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -279,14 +279,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <ArrayExpression> ] ?
     )
@@ -367,17 +367,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -390,13 +390,13 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <ClassRule> ] ?
     )
@@ -405,17 +405,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
 <CommonMetadata> {
     (  $<CommonMetadata_tes> (  skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -428,14 +428,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <CommonMetadata> ] ?
     )
@@ -474,17 +474,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -497,14 +497,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <DimensionExpression> ] ?
     )
@@ -525,24 +525,24 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <id_prefixes_are_closed> @<Boolean> ? ;
           <definition_uri> @<Uriorcurie> ? ;
           <local_names> @<LocalName> * ;
-          dc1:conformsTo @<String> ? ;
+          dcterms:conformsTo @<String> ? ;
           <implements> @<Uriorcurie> * ;
           <instantiates> @<Uriorcurie> * ;
           <extensions> @<Extension> * ;
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -555,14 +555,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <Element> ]
     )
@@ -587,17 +587,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -610,14 +610,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <EnumBinding> ] ?
     )
@@ -729,17 +729,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -752,14 +752,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <ImportExpression> ] ?
     )
@@ -802,17 +802,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -825,14 +825,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <PathExpression> ] ?
     )
@@ -852,17 +852,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -875,14 +875,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <PatternExpression> ] ?
     )
@@ -904,17 +904,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <extensions> @<Extension> * ;
           <annotations> @<Annotation> * ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -927,14 +927,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <PermissibleValue> ]
     )
@@ -966,7 +966,7 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <id> @<Uri> ;
           pav:version @<String> ? ;
           <imports> @<Uriorcurie> * ;
-          dc1:license @<String> ? ;
+          dcterms:license @<String> ? ;
           sh:declare @<Prefix> * ;
           <emit_prefixes> @<Ncname> * ;
           <default_curi_maps> @<String> * ;
@@ -1129,23 +1129,23 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           rdf:type [ <CommonMetadata> ] ? ;
           skosxl:literalForm @<String> ;
           rdf:predicate [ skos:exactMatch skos:relatedMatch skos:broaderMatch skos:narrowerMatch ] ? ;
-          dc1:subject @<Uriorcurie> * ;
+          dcterms:subject @<Uriorcurie> * ;
           <contexts> @<Uri> * ;
           <extensions> @<Extension> * ;
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -1158,13 +1158,13 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          schema1:keywords @<String> *
+          schema:keywords @<String> *
        ) ;
        rdf:type [ skosxl:Label ] ?
     )
@@ -1241,17 +1241,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -1264,14 +1264,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <TypeMapping> ]
     )
@@ -1291,17 +1291,17 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           <annotations> @<Annotation> * ;
           skos:definition @<String> ? ;
           <alt_descriptions> @<AltDescription> * ;
-          dc1:title @<String> ? ;
+          dcterms:title @<String> ? ;
           <deprecated> @<String> ? ;
           <todos> @<String> * ;
           skos:editorialNote @<String> * ;
           skos:note @<String> * ;
           <examples> @<Example> * ;
-          oboInOwl:inSubset @<SubsetDefinition> * ;
+          OIO:inSubset @<SubsetDefinition> * ;
           skos:inScheme @<Uri> ? ;
           <imported_from> @<String> ? ;
-          dc1:source @<Uriorcurie> ? ;
-          schema1:inLanguage @<String> ? ;
+          dcterms:source @<Uriorcurie> ? ;
+          schema:inLanguage @<String> ? ;
           rdfs:seeAlso @<Uriorcurie> * ;
           <deprecated_element_has_exact_replacement> @<Uriorcurie> ? ;
           <deprecated_element_has_possible_replacement> @<Uriorcurie> ? ;
@@ -1314,14 +1314,14 @@ PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
           skos:narrowMatch @<Uriorcurie> * ;
           skos:broadMatch @<Uriorcurie> * ;
           pav:createdBy @<Uriorcurie> ? ;
-          dc1:contributor @<Uriorcurie> * ;
+          dcterms:contributor @<Uriorcurie> * ;
           pav:createdOn @<Datetime> ? ;
           pav:lastUpdatedOn @<Datetime> ? ;
           oslc:modifiedBy @<Uriorcurie> ? ;
           <status> @<String> ? ;
           sh:order @<Integer> ? ;
-          dc1:subject @<Uriorcurie> * ;
-          schema1:keywords @<String> *
+          dcterms:subject @<Uriorcurie> * ;
+          schema:keywords @<String> *
        ) ;
        rdf:type [ <UniqueKey> ]
     )
