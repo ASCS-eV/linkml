@@ -35,14 +35,49 @@ rdflib.term.Literal('well defined', lang='en')
 True
 """
 
+from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any
 
-from rdflib import BNode, Literal, URIRef
+from rdflib import DC, DCTERMS, OWL, BNode, Literal, URIRef
 
-from linkml_runtime.linkml_model.meta import Element, PermissibleValue, SlotDefinition
+from linkml_runtime.linkml_model.meta import ClassDefinition, Element, PermissibleValue, SlotDefinition
 from linkml_runtime.utils.rdf_terms import value_term
 from linkml_runtime.utils.schemaview import SchemaView
+
+ONTOLOGY_IRI_PROPERTIES = frozenset(
+    {OWL.backwardCompatibleWith, OWL.imports, OWL.incompatibleWith, OWL.priorVersion, OWL.versionIRI}
+)
+"""The ontology properties, whose value is an ontology (OWL 2 RDF-Based Semantics, Table 5.3)."""
+
+_NON_LINGUISTIC_PROPERTIES = ONTOLOGY_IRI_PROPERTIES | {
+    # of the metaslots version, license, conforms_to and in_language, whose range in the metamodel is string
+    URIRef("http://purl.org/pav/version"),
+    DCTERMS.license,
+    DCTERMS.conformsTo,
+    URIRef("http://schema.org/inLanguage"),
+    # the version, identifier and language of OWL and DCMI, for annotations
+    OWL.versionInfo,
+    DCTERMS.identifier,
+    DCTERMS.language,
+    DC.identifier,
+    DC.language,
+}
+
+
+def text_language(predicate: URIRef, language: str | None) -> str | None:
+    """Return the language of a string value of *predicate*: *language*, or ``None`` if the value is not text.
+
+    A language tag identifies the language of text (RFC 5646). To a version, an identifier, a language code or an
+    IRI, a language does not apply.
+
+    >>> text_language(DCTERMS.title, "en")
+    'en'
+    >>> text_language(OWL.versionInfo, "en") is None
+    True
+    """
+    return None if predicate in _NON_LINGUISTIC_PROPERTIES else language
 
 
 @dataclass(frozen=True)
@@ -54,19 +89,38 @@ class DeclaredAnnotation:
     slot: SlotDefinition = field(compare=False, hash=False, repr=False)
 
 
+@lru_cache(maxsize=4)
+def _classes_by_uri(sv: SchemaView, native: bool) -> dict[str, list[ClassDefinition]]:
+    """Return the classes by their ``class_uri`` or, if *native*, by the URI made of their name."""
+    classes: dict[str, list[ClassDefinition]] = defaultdict(list)
+    for cls in sv.all_classes().values():
+        classes[sv.get_uri(cls, expand=True, native=native)].append(cls)
+    return dict(classes)
+
+
+def metaclasses(sv: SchemaView, reference: str) -> list[ClassDefinition]:
+    """Return the classes of the schema and its imports that the ``instantiates`` value *reference* can name.
+
+    The range of ``instantiates`` is ``uriorcurie``, so a value is the ``class_uri`` of a class, which several
+    classes can share, or the URI made of its name. The name itself is accepted too, as for other references
+    to a class.
+    """
+    if reference in sv.all_classes():
+        return [sv.get_class(reference)]
+    uri = sv.expand_curie(reference)
+    return _classes_by_uri(sv, native=False).get(uri) or _classes_by_uri(sv, native=True).get(uri, [])
+
+
 def declaring_slots(sv: SchemaView, element: Element | PermissibleValue, tag: str) -> list[SlotDefinition]:
     """Return the slots of the metaclasses that *element* instantiates which declare annotation *tag*.
 
-    A metaclass is referenced by its class URI. A tag matches a slot by name or,
-    as a CURIE or IRI, by the slot's URI. Inherited and imported slots count.
+    A tag matches a slot by name or, as a CURIE or IRI, by the slot's URI. Inherited
+    and imported slots count.
     """
     expanded_tag = sv.expand_curie(tag)
     slots: list[SlotDefinition] = []
     for reference in element.instantiates:
-        metaclass_uri = sv.expand_curie(reference)
-        for cls in sv.all_classes().values():
-            if sv.get_uri(cls, expand=True) != metaclass_uri:
-                continue
+        for cls in metaclasses(sv, reference):
             for slot in sv.class_induced_slots(cls.name):
                 if slot.name == tag or sv.get_uri(slot, expand=True) == expanded_tag:
                     slots.append(slot)
@@ -112,9 +166,10 @@ def declared_annotation(
         return None
     declared: set[DeclaredAnnotation] = set()
     for slot in declaring_slots(sv, element, tag):
-        term = annotation_term(sv, slot, value, language)
+        predicate = URIRef(sv.get_uri(slot, expand=True))
+        term = annotation_term(sv, slot, value, text_language(predicate, language))
         if term is not None:
-            declared.add(DeclaredAnnotation(URIRef(sv.get_uri(slot, expand=True)), term, slot))
+            declared.add(DeclaredAnnotation(predicate, term, slot))
     if len(declared) > 1:
         metaclasses = ", ".join(element.instantiates)
         raise ValueError(f"The metaclasses {metaclasses} declare annotation {tag!r} with different terms")

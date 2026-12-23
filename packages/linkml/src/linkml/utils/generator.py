@@ -61,6 +61,7 @@ from linkml_runtime.linkml_model.meta import (
 )
 from linkml_runtime.utils.formatutils import camelcase, underscore
 from linkml_runtime.utils.namespaces import Namespaces
+from linkml_runtime.utils.schemaview import load_schema_wrap
 
 logger = logging.getLogger(__name__)
 
@@ -170,6 +171,8 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
     """
     _loaded_schemaview: ClassVar[SchemaView | None] = None
     """SchemaView built by :meth:`type_schemaview` for a SchemaLoader-based generator."""
+    _declared_class_uris: ClassVar[dict[str, str] | None] = None
+    """Declared class_uri per class before SchemaLoader overwrites it under useuris=False."""
 
     @property
     def namespaces(self) -> Namespaces | None:
@@ -285,6 +288,7 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
         schema = self.schema
         if isinstance(schema, Path):
             schema = str(schema)
+        self._schema_source = schema
 
         if self.uses_schemaloader:
             self._initialize_using_schemaloader(schema)
@@ -333,6 +337,7 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
             self.source_file_size = gen.source_file_size
             self.schema_location = gen.schema_location
             self.schema_defaults = gen.schema_defaults
+            self._declared_class_uris = gen._declared_class_uris or {}
             self.logger = gen.logger
         else:
             if isinstance(schema, SchemaDefinition):
@@ -358,6 +363,7 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
             self._namespaces = loader.namespaces
             self.base_dir = loader.base_dir
             self.importmap = loader.importmap
+            self._declared_class_uris = loader.declared_class_uris
             self.source_file_data = loader.source_file_date
             self.source_file_size = loader.source_file_size
             self.schema_location = loader.schema_location
@@ -805,6 +811,28 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
             # Class
             return self.class_identifier_path(slot.range, bool(slot.inlined))
 
+    def prefix_schemaview(self) -> SchemaView:
+        """Return a SchemaView of the schema as given, with its imports unmerged.
+
+        Prefix normalization reads the schema's own prefixes and those of its imports
+        from it (:func:`~linkml.generators.common.prefixes.preferred_prefixes`), the
+        same way for generators built on SchemaView and on SchemaLoader, whose
+        resolved schema has its imports merged.
+        """
+        if self.schemaview is not None:
+            return self.schemaview
+        source = self._schema_source
+        if isinstance(source, Generator):
+            return source.prefix_schemaview()
+        if not isinstance(source, str | SchemaDefinition):
+            source = self.schema
+        elif isinstance(source, str) and "\n" in source and self.base_dir:
+            # SchemaView resolves local imports against the schema's file, which YAML text
+            # has none of; resolve them against base_dir, as SchemaLoader does.
+            source = load_schema_wrap(source)
+            source.source_file = os.path.join(self.base_dir, f"{source.name}.yaml")
+        return SchemaView(source, importmap=self.importmap, base_dir=self.base_dir)
+
     def aliased_slot_name(self, slot: SlotDefinitionName | SlotDefinition) -> SlotDefinitionName:
         """Return the overloaded slot name -- the alias if one exists otherwise the actual name
 
@@ -970,7 +998,7 @@ class Generator(GeneratorBase, metaclass=abc.ABCMeta):
                 mcurie = self.namespaces.curie_for(mapping)
                 if mcurie is None:
                     self.logger.warning(f"No namespace defined for URI: {mapping}")
-                    return  # Absolute path - no prefix/name
+                    continue  # Absolute path - no prefix/name
                 else:
                     mapping = mcurie
             if ":" not in mapping or len(mapping.split(":")) != 2:

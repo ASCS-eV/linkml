@@ -6,13 +6,14 @@ from dataclasses import dataclass, field
 
 import click
 from jsonasobj import as_json as as_json_1
-from rdflib import OWL, RDF, Graph, Namespace, URIRef
+from rdflib import OWL, RDF, RDFS, Graph, Namespace, URIRef
 from ShExJSG import ShExC
 from ShExJSG.SchemaWithContext import Schema
-from ShExJSG.ShExJ import IRIREF, EachOf, NodeConstraint, Shape, ShapeOr, TripleConstraint
+from ShExJSG.ShExJ import IRIREF, EachOf, NodeConstraint, Shape, ShapeAnd, ShapeNot, ShapeOr, TripleConstraint
 
 from linkml import METAMODEL_NAMESPACE, METAMODEL_NAMESPACE_NAME
 from linkml._version import __version__
+from linkml.generators.common.prefixes import bind_preferred_prefixes, normalize_prefixes_option, preferred_prefixes
 from linkml.generators.common.subproperty import get_subproperty_values
 from linkml.utils.generator import Generator, shared_arguments
 from linkml_runtime.linkml_model.meta import (
@@ -25,6 +26,7 @@ from linkml_runtime.linkml_model.meta import (
 )
 from linkml_runtime.utils.formatutils import camelcase, sfx
 from linkml_runtime.utils.metamodelcore import URIorCURIE
+from linkml_runtime.utils.namespaces import bind_schema_prefixes
 from linkml_runtime.utils.rdf_canonicalize import canonicalize_rdf_graph
 from linkml_runtime.utils.rdf_terms import TermKind, type_term
 
@@ -44,6 +46,9 @@ class ShExGenerator(Generator):
     # ObjectVars
     diff_stable: bool = False
     """Reduce blank-node label churn in RDF output. See :ref:`rdf-in-version-control`."""
+    normalize_prefixes: bool = False
+    """Write the conventional prefix names of :mod:`linkml.generators.common.prefixes`,
+    e.g. ``dc`` where the schema declares ``dce`` for ``http://purl.org/dc/elements/1.1/``."""
 
     shex: Schema = field(default_factory=lambda: Schema())  # ShEx Schema being generated
     shapes: list = field(default_factory=lambda: [])
@@ -51,6 +56,9 @@ class ShExGenerator(Generator):
     list_shapes: list[IRIREF] = field(default_factory=lambda: [])  # Shapes that have been defined as lists
     expand_subproperty_of: bool = True
     """If True, expand subproperty_of to NodeConstraint value lists with slot descendants"""
+
+    _UNCONSTRAINED_CLASS_URIS = frozenset({"https://w3id.org/linkml/Any", str(OWL.Thing), str(RDFS.Resource)})
+    """Classes that every resource is an instance of."""
 
     def __post_init__(self):
         super().__post_init__()
@@ -120,21 +128,49 @@ class ShExGenerator(Generator):
         )
         self.shape.closed = not (cls.abstract or cls.mixin)
 
-        # If this class has subtypes, define the class as the union of its subtypes and itself (if not abstract)
+        subtypes: set[str] = set()
         if cls.name in self.synopsis.isarefs:
-            childrenExprs = []
-            for child_classname in sorted(list(self.synopsis.isarefs[cls.name].classrefs)):
-                childrenExprs.append(self._class_or_type_uri(child_classname))
-            if not (cls.mixin or cls.abstract) or len(childrenExprs) == 1:
-                childrenExprs.insert(0, self.shape)
-                self.shapes.append(ShapeOr(id=self._class_or_type_uri(cls), shapeExprs=childrenExprs))
+            subtypes.update(self.synopsis.isarefs[cls.name].classrefs)
+        if cls.abstract:
+            # an abstract mixin is instantiated through the classes that use it
+            if cls.name in self.synopsis.mixinrefs:
+                subtypes.update(self.synopsis.mixinrefs[cls.name].classrefs)
+            subtypes.update(cls.apply_to)
+        subtypes.discard(cls.name)
+        children = [self._class_or_type_uri(name) for name in sorted(subtypes)]
+
+        cls_uri = self._class_or_type_uri(cls)
+        if cls.abstract and not self._is_unconstrained_class(cls):
+            if not children:
+                self.shapes.append(ShapeNot(id=cls_uri, shapeExpr=Shape()))
+            elif len(children) == 1:
+                # ShapeOr and ShapeAnd need two operands, and every node conforms to the empty shape
+                self.shapes.append(ShapeAnd(id=cls_uri, shapeExprs=[*children, Shape()]))
             else:
-                self.shapes.append(ShapeOr(id=self._class_or_type_uri(cls), shapeExprs=childrenExprs))
-                self.shape.id = self._class_or_type_uri(cls, "_struct")
-                self.shapes.append(self.shape)
+                self.shapes.append(ShapeOr(id=cls_uri, shapeExprs=children))
+        elif cls.mixin and len(children) > 1:
+            self.shapes.append(ShapeOr(id=cls_uri, shapeExprs=children))
+        elif children:
+            self.shapes.append(ShapeOr(id=cls_uri, shapeExprs=[self.shape, *children]))
+            return
         else:
-            self.shape.id = self._class_or_type_uri(cls)
+            self.shape.id = cls_uri
             self.shapes.append(self.shape)
+            return
+        # the subtypes refer to the triple expression of this class
+        self.shape.id = self._class_or_type_uri(cls, "_struct")
+        self.shapes.append(self.shape)
+
+    def _is_unconstrained_class(self, cls: ClassDefinition) -> bool:
+        """Return whether every resource is an instance of the class, so that it cannot be constrained.
+
+        ``class_uri`` holds the native IRI under ``--metauris``, so the declared one is checked as well.
+        """
+        candidates = (cls.class_uri, (self._declared_class_uris or {}).get(cls.name))
+        return any(
+            uri is not None and str(self.namespaces.uri_for(uri)) in self._UNCONSTRAINED_CLASS_URIS
+            for uri in candidates
+        )
 
     def visit_class_slot(
         self,
@@ -181,10 +217,16 @@ class ShExGenerator(Generator):
             g = Graph()
             g.parse(data=shex, format="json-ld", version="1.1")
             g.bind("owl", OWL)
+            bind_schema_prefixes(g, self.schema)
+            if self.normalize_prefixes:
+                bind_preferred_prefixes(g, preferred_prefixes(self.prefix_schemaview()))
             shex = canonicalize_rdf_graph(g, output_format="turtle", diff_stable=self.diff_stable)
         elif self.format == "shex":
             g = Graph()
             self.namespaces.load_graph(g)
+            bind_schema_prefixes(g, self.schema)
+            if self.normalize_prefixes:
+                bind_preferred_prefixes(g, preferred_prefixes(self.prefix_schemaview()))
             shex = str(ShExC(self.shex, base=sfx(self.namespaces._base), namespaces=g))
 
         if output:
@@ -271,6 +313,7 @@ class ShExGenerator(Generator):
         "https://linkml.io/linkml/howtos/collaborative-development.html#rdf-in-version-control"
     ),
 )
+@normalize_prefixes_option
 @click.version_option(__version__, "-V", "--version")
 def cli(yamlfile, **args):
     """Generate a ShEx Schema for a  LinkML model"""
