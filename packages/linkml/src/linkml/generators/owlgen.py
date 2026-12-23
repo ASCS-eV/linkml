@@ -58,7 +58,7 @@ from linkml_runtime.linkml_model.meta import (
     TypeDefinition,
     TypeDefinitionName,
 )
-from linkml_runtime.utils.formatutils import camelcase, underscore
+from linkml_runtime.utils.formatutils import camelcase, underscore, uri_for
 from linkml_runtime.utils.introspection import package_schemaview
 from linkml_runtime.utils.namespaces import bind_schema_prefixes
 from linkml_runtime.utils.rdf_canonicalize import canonicalize_rdf_graph
@@ -3002,7 +3002,7 @@ class OwlSchemaGenerator(Generator):
         e = sv.get_enum(en, strict=True)
         uri = e.enum_uri
         if not uri:
-            uri = f"{sv.schema.default_prefix}:{camelcase(en)}"
+            uri = uri_for(sv.schema.default_prefix, camelcase(en))
         # TODO: allow control over URIs
         return URIRef(self.schemaview.expand_curie(uri))
 
@@ -3018,14 +3018,14 @@ class OwlSchemaGenerator(Generator):
         except (KeyError, ValueError):
             # TODO: fix this upstream in schemaview
             default_prefix = self.schemaview.schema.default_prefix or ""
-            return URIRef(self.schemaview.expand_curie(f"{default_prefix}:{underscore(p.name)}"))
+            return URIRef(self.schemaview.expand_curie(uri_for(default_prefix, underscore(p.name))))
 
     def _schema_uri(self, scn: str | SchemaDefinitionName) -> URIRef:
         if ":" in scn:
             return URIRef(self.schemaview.expand_curie(scn))
         else:
             default_prefix = self.schemaview.schema.default_prefix or ""
-            return URIRef(self.schemaview.expand_curie(f"{default_prefix}:{scn}"))
+            return URIRef(self.schemaview.expand_curie(uri_for(default_prefix, scn)))
 
     def _type_uri(self, tn: TypeDefinitionName, native: bool | None = None) -> URIRef:
         t = self.schemaview.get_type(tn)

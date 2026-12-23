@@ -40,7 +40,7 @@ from linkml_runtime.linkml_model.meta import (
     SlotExpression,
     TypeDefinition,
 )
-from linkml_runtime.utils.formatutils import underscore
+from linkml_runtime.utils.formatutils import underscore, uri_for
 from linkml_runtime.utils.namespaces import bind_schema_prefixes
 from linkml_runtime.utils.rdf_canonicalize import canonicalize_rdf_graph
 from linkml_runtime.utils.rdf_terms import TermKind, type_term, value_term
@@ -1748,7 +1748,7 @@ class ShaclGenerator(Generator):
         sv = self.schemaview
         if slot.name in sv.element_by_schema_map():
             return sv.get_uri(slot, expand=True)
-        return sv.expand_curie(f"{sv.schema.default_prefix}:{underscore(slot.name)}")
+        return sv.expand_curie(uri_for(sv.schema.default_prefix, underscore(slot.name)))
 
     def _type_uri(self, r: ElementName | None) -> str | None:
         """The expanded datatype IRI of type range *r*, or ``None`` when *r* is not a type.
